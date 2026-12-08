@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta
+    name="description"
+    content="Meryem Ben Yahia is a Machine Learning Research Engineer working across differentiable physics-informed modeling, sequence models, pose estimation, weight-space analysis, and geometric domain adaptation."
+  />
+  <link rel="canonical" href="https://merby.fr/" />
+  <meta property="og:title" content="Meryem Ben Yahia | Machine Learning Research Engineer" />
+  <meta
+    property="og:description"
+    content="Meryem Ben Yahia is a Machine Learning Research Engineer working across differentiable physics-informed modeling, sequence models, pose estimation, weight-space analysis, and geometric domain adaptation."
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://merby.fr/" />
+  <meta property="og:image" content="https://merby.fr/profile.jpeg" />
+  <meta property="og:image:alt" content="Portrait of Meryem Ben Yahia" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Meryem Ben Yahia | Machine Learning Research Engineer" />
+  <meta
+    name="twitter:description"
+    content="Machine Learning Research Engineer working across differentiable physics-informed modeling, sequence models, weight-space analysis, and geometric domain adaptation."
+  />
+  <meta name="twitter:image" content="https://merby.fr/profile.jpeg" />
+  <title>Meryem Ben Yahia | Machine Learning Research Engineer</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png" />
+
+  <script>
+    (function () {
+      try {
+        var storedTheme = window.localStorage.getItem('theme');
+        var isDark = storedTheme === 'dark' || (!storedTheme && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        if (isDark) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+
+      try {
+        var redirect = window.sessionStorage.getItem('spa-redirect');
+        if (redirect) {
+          window.sessionStorage.removeItem('spa-redirect');
+          window.history.replaceState(null, '', redirect);
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <style>
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #d6d3d1;
+      border-radius: 3px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: #a8a29e;
+    }
+
+    /* Dark mode scrollbar */
+    .dark ::-webkit-scrollbar-thumb {
+      background: #44403c;
+    }
+
+    .dark ::-webkit-scrollbar-thumb:hover {
+      background: #57534e;
+    }
+  </style>
+</head>
+
+<body>
+  <div id="root"></div>
+  <script type="module" src="/src/index.tsx"></script>
+</body>
+
+</html>
