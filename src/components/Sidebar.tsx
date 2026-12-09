@@ -1,5 +1,5 @@
 import { NavLink, Link } from 'react-router-dom';
-import { BookOpen, FileText, FolderOpen, Github, GraduationCap, Home, IdCard, Linkedin, Moon, Sun } from 'lucide-react';
+import { BookOpen, FileText, FolderOpen, Github, GraduationCap, Home, IdCard, Linkedin, Mail, MailOpen, MapPin, Moon, Sun } from 'lucide-react';
 import { useLanguage } from '@/app/LanguageContext';
 
 const profilePicUrl = `${import.meta.env.BASE_URL}profile.jpeg`;
@@ -39,8 +39,21 @@ export default function Sidebar({ theme, toggleTheme, toggleLanguage }: SidebarP
         <div className="sidebar-identity">
           <Link to="/" className="sidebar-name">{profile.name}</Link>
           <p className="sidebar-role">{language === 'fr' ? 'Ingénieure de recherche' : 'Research engineer'}<br />Machine learning</p>
-          <p className="sidebar-location">{profile.location}</p>
-          <a href={`mailto:${profile.email}`} className="sidebar-email">{profile.email}</a>
+          <p className="sidebar-location">
+            <MapPin size={14} strokeWidth={1.7} aria-hidden="true" />
+            <span>{profile.location}</span>
+          </p>
+          <div className="sidebar-emails">
+            {profile.emails.map((address, index) => {
+              const EmailIcon = index === 0 ? Mail : MailOpen;
+              return (
+                <a key={address} href={`mailto:${address}`} className="sidebar-email">
+                  <EmailIcon size={14} strokeWidth={1.7} aria-hidden="true" />
+                  <span>{address}</span>
+                </a>
+              );
+            })}
+          </div>
           <div className="sidebar-socials">
             {socialLinks.map((link) => {
               const hostname = new URL(link.url).hostname;
@@ -55,7 +68,7 @@ export default function Sidebar({ theme, toggleTheme, toggleLanguage }: SidebarP
                       : null;
               return (
                 <a key={link.url} href={link.url} target="_blank" rel="noopener noreferrer">
-                  {Icon && <Icon size={15} strokeWidth={1.7} aria-hidden="true" />}
+                  {Icon && <Icon size={14} strokeWidth={1.7} aria-hidden="true" />}
                   <span>{link.label}</span>
                 </a>
               );

@@ -10,6 +10,7 @@ import {
   IdCard,
   Linkedin,
   Mail,
+  MailOpen,
   MapPin,
   Quote
 } from 'lucide-react';
@@ -28,6 +29,7 @@ const isExternalUrl = (url: string) => /^(https?:|mailto:)/.test(url);
 function iconForLink(link: LinkItem) {
   const url = link.url.toLowerCase();
   const label = link.label.toLowerCase();
+  if (url.includes('@cnrs.fr')) return MailOpen;
   if (url.startsWith('mailto:') || label.includes('email') || label.includes('e-mail')) return Mail;
   if (url.includes('github.com') || label.includes('github') || label.includes('code')) return Github;
   if (url.endsWith('.pdf') || label.includes('pdf') || label.includes('paper') || label.includes('article')) return FileText;
@@ -337,7 +339,7 @@ export const PublicationCard: React.FC<{
         {publication.summary}
       </p>
       {hasActions && (
-        <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2">
+        <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
           {publication.badge && <Tag>{publication.badge}</Tag>}
           {publication.links.map((link) => {
             const Icon = iconForLink(link);
@@ -395,10 +397,10 @@ export const ContactLinks: React.FC<{
 }> = ({ profile, labels }) => (
   <div className="space-y-3">
     <p className="flex items-center gap-2 text-sm text-stone-500 dark:text-stone-400">
-      <MapPin size={14} aria-hidden="true" />
+      <MapPin size={14} strokeWidth={1.7} aria-hidden="true" />
       {profile.location}
     </p>
-    <div className="flex flex-wrap gap-3">
+    <div className="flex flex-wrap gap-x-4 gap-y-2">
       {profile.links.filter((link) => isExternalUrl(link.url)).map((link) => {
         const Icon = iconForLink(link);
         return (
@@ -407,7 +409,7 @@ export const ContactLinks: React.FC<{
             link={link}
             className="editorial-link inline-flex min-h-8 items-center gap-1.5 text-sm"
           >
-            <Icon size={14} aria-hidden="true" />
+            <Icon size={14} strokeWidth={1.7} aria-hidden="true" />
             <span>{link.label}</span>
           </SmartLink>
         );

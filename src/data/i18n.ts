@@ -65,6 +65,7 @@ type Dictionary = {
 };
 
 const email = 'meryem.ben-yahia@lirmm.fr';
+const cnrsEmail = 'meryem.ben-yahia@cnrs.fr';
 
 const esannBibtex = `@inproceedings{benyahia2025multimodal,
   author    = {Ben Yahia, Meryem and Garouani, Moncef and Aligon, Julien},
@@ -84,7 +85,8 @@ const thesisBibtex = `@mastersthesis{benyahia2025mamba,
 }`;
 
 const enLinks: LinkItem[] = [
-  { label: 'Email', url: `mailto:${email}` },
+  { label: email, url: `mailto:${email}` },
+  { label: cnrsEmail, url: `mailto:${cnrsEmail}` },
   { label: 'GitHub', url: 'https://github.com/masgild', external: true },
   {
     label: 'LinkedIn',
@@ -104,7 +106,8 @@ const enLinks: LinkItem[] = [
 ];
 
 const frLinks: LinkItem[] = [
-  { label: 'E-mail', url: `mailto:${email}` },
+  { label: email, url: `mailto:${email}` },
+  { label: cnrsEmail, url: `mailto:${cnrsEmail}` },
   { label: 'GitHub', url: 'https://github.com/masgild', external: true },
   {
     label: 'LinkedIn',
@@ -185,6 +188,7 @@ export const dictionary: Record<Language, Dictionary> = {
       title: 'Machine Learning Research Engineer · Physics-Informed & Empirical Deep Learning',
       location: 'Montpellier, France',
       email,
+      emails: [email, cnrsEmail],
       links: enLinks
     },
     publications: [
@@ -374,6 +378,7 @@ export const dictionary: Record<Language, Dictionary> = {
       title: 'Ingénieure de recherche Machine Learning · Physique différentiable & Deep Learning empirique',
       location: 'Montpellier, France',
       email,
+      emails: [email, cnrsEmail],
       links: frLinks
     },
     publications: [

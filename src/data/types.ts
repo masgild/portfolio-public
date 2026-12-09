@@ -9,6 +9,7 @@ export interface SiteProfile {
   title: string;
   location: string;
   email: string;
+  emails: string[];
   links: LinkItem[];
 }
 

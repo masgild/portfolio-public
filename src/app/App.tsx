@@ -84,7 +84,7 @@ function AppContent() {
           <header className="print-profile">
             <p className="print-profile-name">{t.profile.name}</p>
             <p>{t.profile.title}</p>
-            <p>{t.profile.email} · {t.profile.location}</p>
+            <p>{t.profile.emails.join(' · ')} · {t.profile.location}</p>
           </header>
           <RouteScroll />
           <Routes>
