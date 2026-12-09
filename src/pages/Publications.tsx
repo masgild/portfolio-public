@@ -21,9 +21,9 @@ const Publications = () => {
         </header>
 
         <section className="pt-7 pb-4">
-          <SectionHeading id="conference" title={t.publicationsPage.conference} />
+          <SectionHeading id="theses" title={t.publicationsPage.theses} />
           <div>
-            {conference.map((publication) => (
+            {theses.map((publication) => (
               <PublicationCard
                 key={publication.title}
                 publication={publication}
@@ -35,9 +35,9 @@ const Publications = () => {
         </section>
 
         <section className="py-4">
-          <SectionHeading id="theses" title={t.publicationsPage.theses} />
+          <SectionHeading id="conference" title={t.publicationsPage.conference} />
           <div>
-            {theses.map((publication) => (
+            {conference.map((publication) => (
               <PublicationCard
                 key={publication.title}
                 publication={publication}

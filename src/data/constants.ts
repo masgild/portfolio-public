@@ -4,6 +4,7 @@ import {
   ProjectItem,
   SkillGroup
 } from './types';
+import robotLearningPdfUrl from '@/assets/tu-wien-coursework/robot-learning.pdf';
 
 // Only add GitHub repository links after confirming that the repository is public.
 export const PROJECTS_DATA: ProjectItem[] = [
@@ -64,6 +65,22 @@ export const PROJECTS_DATA: ProjectItem[] = [
       {
         label: 'Paper',
         url: 'https://www.esann.org/sites/default/files/proceedings/2025/ES2025-72.pdf',
+        external: true
+      }
+    ]
+  },
+  {
+    title: 'Multimodal Robot Action Segmentation (DiffAct + Mamba)',
+    date: 'Dec 2024',
+    status: 'Coursework',
+    venue: 'TU Wien · Robot Learning',
+    tags: ['PyTorch', 'Mamba', 'Diffusion', 'ActionCLIP (LoRA)', 'DMP'],
+    description:
+      'Multimodal temporal action segmentation framework for 13-class teleoperated robotic gearbox assembly from synchronized multi-view video and proprioceptive streams. Combines LoRA-adapted ActionCLIP visual features, Mamba state-space proprioceptive encoding, gripper-state discretization, and a dual-head conditional denoising diffusion decoder (DiffAct) for decoupled action and object prediction, reaching 91.1% frame-wise accuracy and 88.2% F1@50 alongside Dynamical Movement Primitive (DMP) trajectory imitation.',
+    links: [
+      {
+        label: 'PDF',
+        url: robotLearningPdfUrl,
         external: true
       }
     ]
@@ -168,6 +185,13 @@ export const PROJECTS_DATA_FR: ProjectItem[] = [
   },
   {
     ...PROJECTS_DATA[3],
+    date: 'déc. 2024',
+    status: 'Projet académique',
+    description:
+      'Framework multimodal de segmentation temporelle d’actions pour l’assemblage téléopéré d’une boîte de vitesses robotique en 13 classes, à partir de flux vidéo multi-vues et proprioceptifs synchronisés. Combine des caractéristiques visuelles ActionCLIP adaptées par LoRA, un encodage proprioceptif par modèle à espace d’états Mamba, une discrétisation de l’état de la pince et un décodeur de diffusion débruitante conditionnelle à double tête (DiffAct) pour une prédiction découplée des actions et des objets, atteignant 91,1 % de précision image par image et 88,2 % de F1@50, avec imitation de trajectoires par primitives de mouvement dynamiques (DMP).'
+  },
+  {
+    ...PROJECTS_DATA[4],
     status: 'Projet académique',
     tags: ['ML classique', 'kNN', 'Analyse de modèles', 'scikit-learn'],
     role:
@@ -178,7 +202,7 @@ export const PROJECTS_DATA_FR: ProjectItem[] = [
       'Étude de Machine Learning classique autour du jeu Waveform, centrée sur kNN, ses limites et l’effet des choix de modélisation.'
   },
   {
-    ...PROJECTS_DATA[4],
+    ...PROJECTS_DATA[5],
     status: 'Projet académique',
     tags: ['Fouille de données', 'R', 'Modélisation thématique', 'Fouille de texte'],
     role:

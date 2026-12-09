@@ -105,9 +105,9 @@ export const ProjectPreview: React.FC<{
           {project.title}
         </h3>
         <div className="flex shrink-0 gap-2 text-sm text-stone-600 dark:text-stone-400">
-          <span>{project.date}</span>
+          <span>{project.venue ?? project.date}</span>
           <span aria-hidden="true">·</span>
-          <span>{project.status}</span>
+          <span>{project.venue ? project.date : project.status}</span>
         </div>
       </div>
 

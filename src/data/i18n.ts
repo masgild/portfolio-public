@@ -175,7 +175,7 @@ export const dictionary: Record<Language, Dictionary> = {
       intro: 'Peer-reviewed research, manuscripts in preparation, and graduate thesis.',
       working: 'Working & Under Preparation',
       conference: 'Conference Papers',
-      theses: 'Theses'
+      theses: 'Master’s Thesis'
     },
     projects: {
       title: 'Projects',
@@ -360,7 +360,7 @@ export const dictionary: Record<Language, Dictionary> = {
       intro: 'Articles avec comité de lecture, manuscrits en préparation et mémoire de master.',
       working: 'Travaux en cours et manuscrits en préparation',
       conference: 'Articles de conférence',
-      theses: 'Mémoires'
+      theses: 'Mémoire de master'
     },
     projects: {
       title: 'Projets',

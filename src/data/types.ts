@@ -18,6 +18,7 @@ export interface ProjectItem {
   description: string;
   date: string;
   status: string;
+  venue?: string;
   tags: string[];
   link?: string;
   role?: string;
