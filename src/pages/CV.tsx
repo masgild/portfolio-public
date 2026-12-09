@@ -75,7 +75,7 @@ const CV = () => {
           <SectionHeading id="publications" title={t.cv.publications} />
           <div className="space-y-6">
             <div>
-              <h3 className="mb-3 text-xs font-semibold uppercase tracking-wider text-stone-500 dark:text-stone-400">
+              <h3 className="mb-3 text-xs font-semibold uppercase tracking-wider text-stone-600 dark:text-stone-400">
                 {t.cv.peerReviewed}
               </h3>
               <div>
@@ -85,7 +85,7 @@ const CV = () => {
               </div>
             </div>
             <div>
-              <h3 className="mb-3 text-xs font-semibold uppercase tracking-wider text-stone-500 dark:text-stone-400">
+              <h3 className="mb-3 text-xs font-semibold uppercase tracking-wider text-stone-600 dark:text-stone-400">
                 {t.cv.worksInProgress}
               </h3>
               <div>
@@ -103,14 +103,14 @@ const CV = () => {
             {localizedContent.education.map((item) => (
               <article
                 key={`${item.school}-${item.program}`}
-                className="border-t border-stone-200/80 py-5 first:border-t-0 first:pt-0 dark:border-stone-800/80"
+                className="border-t border-stone-200 py-5 first:border-t-0 first:pt-0 dark:border-stone-800/80"
               >
                 <div className="cv-entry-heading">
                   <h3 className="cv-entry-title font-sans text-lg font-semibold leading-snug text-stone-900 dark:text-stone-100">
                     {item.school}
                   </h3>
                   {item.date && (
-                    <p className="cv-entry-date text-sm text-stone-500 dark:text-stone-400">
+                    <p className="cv-entry-date text-sm text-stone-600 dark:text-stone-400">
                       {item.date}
                     </p>
                   )}
@@ -142,7 +142,7 @@ const CV = () => {
                   </p>
                 )}
                 {item.accreditation && (
-                  <p className="mt-2 text-sm text-stone-500 dark:text-stone-400">
+                  <p className="mt-2 text-sm text-stone-600 dark:text-stone-400">
                     {t.common.accreditation}: {item.accreditation}
                   </p>
                 )}

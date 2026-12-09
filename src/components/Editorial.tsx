@@ -72,7 +72,7 @@ export const SectionHeading: React.FC<{
   title: string;
   subtitle?: string;
 }> = ({ id, title, subtitle }) => (
-  <header id={id} className="mb-4 scroll-mt-8 border-b border-stone-200/80 pb-2 dark:border-stone-800/80">
+  <header id={id} className="mb-4 scroll-mt-8 border-b border-stone-200 pb-2 dark:border-stone-800/80">
     <h2 className="font-sans text-[22px] font-normal leading-snug text-stone-900 dark:text-stone-100">
       {title}
     </h2>
@@ -85,7 +85,7 @@ export const SectionHeading: React.FC<{
 );
 
 export const Tag: React.FC<{ children: React.ReactNode }> = ({ children }) => (
-  <span className="inline-flex items-center rounded-sm border border-stone-200/80 px-1.5 py-0.5 font-sans text-xs leading-5 text-stone-600 dark:border-stone-700/80 dark:text-stone-400">
+  <span className="inline-flex items-center rounded-sm border border-stone-300 px-1.5 py-0.5 font-sans text-xs leading-5 text-stone-600 dark:border-stone-600 dark:text-stone-300">
     {children}
   </span>
 );
@@ -99,19 +99,12 @@ export const ProjectPreview: React.FC<{
     (project.link ? [{ label: t.common.viewProject, url: project.link, external: true }] : []);
 
   return (
-    <article className="w-full border-t border-stone-200/80 py-5 first:border-t-0 first:pt-0 dark:border-stone-800/80">
+    <article className="w-full border-t border-stone-200 py-5 first:border-t-0 first:pt-0 dark:border-stone-800/80">
       <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
-        <div>
-          {project.kind && (
-            <p className="mb-1 text-[13px] text-stone-500 dark:text-stone-400">
-              {project.kind}
-            </p>
-          )}
-          <h3 className="font-sans text-lg font-semibold leading-snug text-stone-900 dark:text-stone-100">
-            {project.title}
-          </h3>
-        </div>
-        <div className="flex shrink-0 gap-2 text-sm text-stone-500 dark:text-stone-400">
+        <h3 className="font-sans text-lg font-semibold leading-snug text-stone-900 dark:text-stone-100">
+          {project.title}
+        </h3>
+        <div className="flex shrink-0 gap-2 text-sm text-stone-600 dark:text-stone-400">
           <span>{project.date}</span>
           <span aria-hidden="true">·</span>
           <span>{project.status}</span>
@@ -167,7 +160,7 @@ export const ProjectPreview: React.FC<{
 export const ExperienceEntry: React.FC<{
   item: ExperienceItem;
 }> = ({ item }) => (
-  <article className="border-t border-stone-200/80 py-5 first:border-t-0 first:pt-0 dark:border-stone-800/80">
+  <article className="border-t border-stone-200 py-5 first:border-t-0 first:pt-0 dark:border-stone-800/80">
     <div className="cv-entry-heading">
       <div className="cv-entry-title">
         <h3 className="font-sans text-lg font-semibold leading-snug text-stone-900 dark:text-stone-100">
@@ -185,7 +178,7 @@ export const ExperienceEntry: React.FC<{
           {item.location}
         </p>
       </div>
-      <p className="cv-entry-date text-sm text-stone-500 dark:text-stone-400">{item.date}</p>
+      <p className="cv-entry-date text-sm text-stone-600 dark:text-stone-400">{item.date}</p>
     </div>
     <ul className="mt-3 list-disc space-y-1 pl-5 text-base leading-relaxed text-stone-700 marker:text-stone-400 dark:text-stone-300">
       {item.bullets.map((bullet) => (
@@ -217,10 +210,10 @@ export const ExperienceEntry: React.FC<{
 );
 
 export const VolunteerEntry: React.FC<{ item: VolunteerItem }> = ({ item }) => (
-  <article className="border-t border-stone-200/80 py-4 first:border-t-0 first:pt-0 dark:border-stone-800/80">
+  <article className="border-t border-stone-200 py-4 first:border-t-0 first:pt-0 dark:border-stone-800/80">
     <div className="cv-entry-heading">
       <h3 className="cv-entry-title font-sans text-lg font-semibold leading-snug text-stone-900 dark:text-stone-100">{item.org}</h3>
-      <p className="cv-entry-date text-sm text-stone-500 dark:text-stone-400">{item.date}</p>
+      <p className="cv-entry-date text-sm text-stone-600 dark:text-stone-400">{item.date}</p>
     </div>
     <p className="mt-1 text-sm font-medium text-stone-700 dark:text-stone-300">{item.role}</p>
     <p className="mt-2 text-base leading-relaxed text-stone-700 dark:text-stone-300">{item.description}</p>
@@ -301,12 +294,14 @@ const renderAuthors = (authors: string) => {
 export const PublicationCard: React.FC<{
   publication: PublicationItem;
   headingLevel?: 'h3' | 'h4';
-}> = ({ publication, headingLevel = 'h3' }) => {
+  showBadge?: boolean;
+}> = ({ publication, headingLevel = 'h3', showBadge = true }) => {
   const { t } = useLanguage();
   const [showBibtex, setShowBibtex] = useState(false);
   const [copiedBibtex, setCopiedBibtex] = useState(false);
   const HeadingTag = headingLevel;
-  const hasActions = Boolean(publication.badge || publication.links.length > 0 || publication.bibtex);
+  const badge = showBadge ? publication.badge : undefined;
+  const hasActions = Boolean(badge || publication.links.length > 0 || publication.bibtex);
 
   const copyBibtex = async () => {
     if (!publication.bibtex) return;
@@ -320,19 +315,19 @@ export const PublicationCard: React.FC<{
   };
 
   return (
-    <article className="border-t border-stone-200/80 py-5 first:border-t-0 first:pt-0 dark:border-stone-800/80">
+    <article className="border-t border-stone-200 py-5 first:border-t-0 first:pt-0 dark:border-stone-800/80">
       <div className="cv-entry-heading">
         <HeadingTag className="cv-entry-title font-sans text-lg font-semibold leading-snug text-stone-900 dark:text-stone-100">
           {publication.title}
         </HeadingTag>
-        <p className="cv-entry-date text-sm text-stone-500 dark:text-stone-400">
+        <p className="cv-entry-date text-sm text-stone-600 dark:text-stone-400">
           {publication.year}
         </p>
       </div>
       <p className="mt-1 text-sm font-medium text-stone-700 dark:text-stone-300">
         {publication.venue}
       </p>
-      <p className="mt-1 text-sm text-stone-500 dark:text-stone-400">
+      <p className="mt-1 text-sm text-stone-600 dark:text-stone-400">
         {renderAuthors(publication.authors)}
       </p>
       <p className="mt-2 text-base leading-relaxed text-stone-700 dark:text-stone-300">
@@ -340,7 +335,7 @@ export const PublicationCard: React.FC<{
       </p>
       {hasActions && (
         <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
-          {publication.badge && <Tag>{publication.badge}</Tag>}
+          {badge && <Tag>{badge}</Tag>}
           {publication.links.map((link) => {
             const Icon = iconForLink(link);
             return (
@@ -368,7 +363,7 @@ export const PublicationCard: React.FC<{
         </div>
       )}
       {showBibtex && publication.bibtex && (
-        <div className="mt-3 rounded-sm border border-stone-200/80 bg-stone-50 p-3 dark:border-stone-800 dark:bg-stone-900/60">
+        <div className="mt-3 rounded-sm border border-stone-200 bg-stone-50 p-3 dark:border-stone-800 dark:bg-stone-900/60">
           <div className="mb-2 flex items-center justify-end">
             <button
               type="button"
@@ -396,7 +391,7 @@ export const ContactLinks: React.FC<{
   labels?: { copy: string; copied: string; aria: string };
 }> = ({ profile, labels }) => (
   <div className="space-y-3">
-    <p className="flex items-center gap-2 text-sm text-stone-500 dark:text-stone-400">
+    <p className="flex items-center gap-2 text-sm text-stone-600 dark:text-stone-400">
       <MapPin size={14} strokeWidth={1.7} aria-hidden="true" />
       {profile.location}
     </p>

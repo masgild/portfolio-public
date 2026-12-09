@@ -24,7 +24,6 @@ type Dictionary = {
     copyEmail: string;
     courses: string;
     accreditation: string;
-    selectedWork: string;
     projectRole: string;
     printCv: string;
     bibtex: string;
@@ -153,7 +152,6 @@ export const dictionary: Record<Language, Dictionary> = {
       copyEmail: 'Copy email',
       courses: 'Courses',
       accreditation: 'Accreditation',
-      selectedWork: 'Selected work',
       projectRole: 'My role',
       printCv: 'Print / Save PDF',
       bibtex: 'BibTeX',
@@ -201,7 +199,6 @@ export const dictionary: Record<Language, Dictionary> = {
         summary:
           'Differentiable physics-informed Born-scattering Magnetic Polarizability Tensor forward model verified symbolically in SymPy and checked in Lean 4, cutting sensor prediction error by >20× on 53.8k held-out poses with zero neural layers, paired with Transformers, hybrid Mamba-2, and short-window physics optimization to reduce 12-DOF two-implant tracking error by 77% to 0.55 mm and 1.1° to 1.4° in real time.',
         category: 'wip',
-        badge: 'In preparation',
         links: []
       },
       {
@@ -212,7 +209,6 @@ export const dictionary: Record<Language, Dictionary> = {
         summary:
           'Addressed harder cross-site and unseen-site generalization beyond single-cohort ABIDE I splits by scaling to 2,015 subjects and 24 clinical sites, removing 46 hidden cross-cohort duplicates via all-pairs entity deduplication, and combining Riemannian manifolds, Laplace-Beltrami eigenmodes, dynamical features, and unsupervised domain adaptation (0.820 multi-site AUC, 0.795 unseen-site AUC).',
         category: 'wip',
-        badge: 'In preparation',
         links: []
       },
       {
@@ -223,7 +219,6 @@ export const dictionary: Record<Language, Dictionary> = {
         summary:
           'Evaluated 9 frozen open-weight LLMs on inferring a neural network’s training task directly from static serialized weights without execution: top models identify RL Atari games zero-shot (4/4 vs. 5% controls), and on 200 architecture-matched Model Zoo CNNs (predicting training dataset: MNIST vs. Fashion-MNIST), 2-shot in-context calibration separates a 1D scale shortcut (100% on raw weights) from a 2D spatial-filter pathway reaching 97.4% balanced classification accuracy on z-scored weights vs. 63.2% on z-scored shuffled weights (+34.2 percentage points, McNemar p = 0.00098, n = 38 on Muse-Glimmer-30B; replicated on Gemma-4-26B-A4B at 84.2% vs. 63.2%). Ongoing invariance and causal-splicing experiments (rank-Gaussianized weights, 90° filter rotations, paired neuron permutations, polarity flips, and Conv1/downstream swaps) localize which layers and symmetries drive this behavior.',
         category: 'wip',
-        badge: 'Work in progress',
         links: []
       },
       {
@@ -236,7 +231,6 @@ export const dictionary: Record<Language, Dictionary> = {
         summary:
           'A multimodal framework combining phenotypic variables and resting-state fMRI connectivity features across 1,112 ABIDE I subjects with 5-fold cross-validation and SHAP-based explainability.',
         category: 'peer-reviewed',
-        badge: 'Conference Paper',
         bibtex: esannBibtex,
         links: [
           {
@@ -343,7 +337,6 @@ export const dictionary: Record<Language, Dictionary> = {
       copyEmail: "Copier l'e-mail",
       courses: 'Cours',
       accreditation: 'Accréditation',
-      selectedWork: 'Travaux choisis',
       projectRole: 'Mon rôle',
       printCv: 'Imprimer / PDF',
       bibtex: 'BibTeX',
@@ -391,7 +384,6 @@ export const dictionary: Record<Language, Dictionary> = {
         summary:
           'Modèle direct différentiable du tenseur de polarisabilité magnétique par diffusion de Born informé par la physique, vérifié symboliquement dans SymPy et contrôlé en Lean 4, réduisant l’erreur de prédiction des capteurs de >20× sur 53,8k poses hors entraînement avec zéro couche neuronale, et couplé à Transformers, Mamba-2 hybride et optimisation physique sur fenêtre courte pour réduire l’erreur de suivi 3D à 12 DDL de deux implants de 77 % à 0,55 mm et 1,1° à 1,4° en temps réel.',
         category: 'wip',
-        badge: 'En préparation',
         links: []
       },
       {
@@ -402,7 +394,6 @@ export const dictionary: Record<Language, Dictionary> = {
         summary:
           'Travail ciblant la généralisation inter-sites et sur sites inédits au-delà d’ABIDE I seul, étendu à 2 015 sujets et 24 sites cliniques après suppression de 46 doublons cachés inter-cohortes par déduplication par paires, en combinant variétés riemanniennes, modes propres de Laplace-Beltrami, caractéristiques dynamiques et adaptation de domaine non supervisée (0,820 AUC multi-sites, 0,795 AUC sur site inédit).',
         category: 'wip',
-        badge: 'En préparation',
         links: []
       },
       {
@@ -413,7 +404,6 @@ export const dictionary: Record<Language, Dictionary> = {
         summary:
           'Évaluation de 9 LLM à poids ouverts figés pour inférer la tâche d’entraînement d’un réseau de neurones à partir de ses poids sérialisés sans exécution : les meilleurs modèles identifient les jeux RL Atari en zero-shot (4/4 contre 5 % sur les contrôles), et sur 200 CNN Model Zoo à architecture appariée (prédiction du jeu de données : MNIST vs Fashion-MNIST), une calibration in-context 2-shot dissocie un raccourci d’échelle 1D (100 % sur poids bruts) d’une voie spatiale 2D atteignant 97,4 % de précision équilibrée sur poids normalisés (z-score) contre 63,2 % sur poids normalisés mélangés (+34,2 points, test de McNemar p = 0,00098, n = 38 sur Muse-Glimmer-30B ; répliqué sur Gemma-4-26B-A4B à 84,2 % contre 63,2 %). Des expériences d’invariance et d’épissage causal en cours (poids gaussianisés par rang, rotations à 90°, permutations appariées, inversions de polarité et échanges Conv1/couches aval) localisent les couches et symétries responsables.',
         category: 'wip',
-        badge: 'Travaux en cours',
         links: []
       },
       {
@@ -426,7 +416,6 @@ export const dictionary: Record<Language, Dictionary> = {
         summary:
           'Un framework multimodal combinant variables phénotypiques et connectivité fMRI au repos sur 1 112 sujets d’ABIDE I, avec validation croisée 5-fold et explicabilité par SHAP.',
         category: 'peer-reviewed',
-        badge: 'Article de conférence',
         bibtex: esannBibtex,
         links: [
           {

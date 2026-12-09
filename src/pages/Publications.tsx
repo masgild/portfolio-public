@@ -3,7 +3,7 @@ import { PublicationCard, SectionHeading } from '@/components/Editorial';
 import { useLanguage } from '@/app/LanguageContext';
 
 const Publications = () => {
-  const { language, t } = useLanguage();
+  const { t } = useLanguage();
   const working = t.publications.filter((p) => p.category === 'wip');
   const conference = t.publications.filter((p) => p.category === 'peer-reviewed');
   const theses = t.publications.filter((p) => p.category === 'thesis');
@@ -18,24 +18,6 @@ const Publications = () => {
         <header className="page-header">
           <h1 className="page-title">{t.publicationsPage.title}</h1>
           <p className="page-intro">{t.publicationsPage.intro}</p>
-          <nav
-            aria-label={language === 'fr' ? 'Sections des publications' : 'Publication sections'}
-            className="mt-4 flex flex-wrap gap-x-4 gap-y-1"
-          >
-            {[
-              ['#conference', t.publicationsPage.conference],
-              ['#theses', t.publicationsPage.theses],
-              ['#working', t.publicationsPage.working]
-            ].map(([href, label]) => (
-              <a
-                key={href}
-                href={href}
-                className="editorial-link inline-flex min-h-8 items-center text-sm"
-              >
-                {label}
-              </a>
-            ))}
-          </nav>
         </header>
 
         <section className="pt-7 pb-4">
@@ -46,6 +28,7 @@ const Publications = () => {
                 key={publication.title}
                 publication={publication}
                 headingLevel="h3"
+                showBadge={false}
               />
             ))}
           </div>
@@ -59,6 +42,7 @@ const Publications = () => {
                 key={publication.title}
                 publication={publication}
                 headingLevel="h3"
+                showBadge={false}
               />
             ))}
           </div>
@@ -72,6 +56,7 @@ const Publications = () => {
                 key={publication.title}
                 publication={publication}
                 headingLevel="h3"
+                showBadge={false}
               />
             ))}
           </div>

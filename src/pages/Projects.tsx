@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { ProjectPreview, SectionHeading } from '../components/Editorial';
+import { ProjectPreview } from '../components/Editorial';
 import { useLanguage } from '@/app/LanguageContext';
 import { LOCALIZED_CONTENT } from '@/data/constants';
 
@@ -20,8 +20,7 @@ const Projects = () => {
           <p className="page-intro">{t.projects.intro}</p>
         </header>
 
-        <section aria-labelledby="selected-projects-title" className="pt-7 pb-3">
-          <SectionHeading id="selected-projects-title" title={t.common.selectedWork} />
+        <section aria-label={t.projects.title} className="pt-7 pb-3">
           <div>
             {projects.map((project) => (
               <ProjectPreview

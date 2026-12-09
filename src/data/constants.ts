@@ -17,7 +17,6 @@ export const PROJECTS_DATA: ProjectItem[] = [
       'Open-weight LLMs',
       'PyTorch'
     ],
-    kind: 'Work in progress',
     role:
       'Evaluated 9 frozen open-weight LLMs on RL Atari policy MLPs (predicting game identity zero-shot: 4/4 vs. 5% controls) and 200 architecture-matched Model Zoo CNNs (predicting training dataset: MNIST vs. Fashion-MNIST across 38 held-out checkpoints).',
     interesting:
@@ -28,15 +27,14 @@ export const PROJECTS_DATA: ProjectItem[] = [
   },
   {
     title: 'ABIDE I+II Cross-Cohort Geometric Benchmark',
-    date: 'In preparation',
-    status: 'Manuscript',
+    date: '2026',
+    status: 'In preparation',
     tags: [
       'Riemannian manifolds',
       'Laplace-Beltrami eigenmodes',
       'Domain adaptation',
       'Neuroimaging'
     ],
-    kind: 'Work in progress',
     role:
       'Addressed harder cross-site and unseen-site generalization across 2,015 subjects and 24 clinical sites by building an all-pairs entity deduplication pipeline (removing 46 hidden cross-cohort duplicates) and evaluating Riemannian manifolds, Laplace-Beltrami eigenmodes, dynamical features, and unsupervised domain adaptation.',
     interesting:
@@ -50,7 +48,6 @@ export const PROJECTS_DATA: ProjectItem[] = [
     date: '2025',
     status: 'Published',
     tags: ['Multimodal ML', 'Explainability', 'fMRI', 'ASD'],
-    kind: 'Academic research',
     role:
       'First-author research project developed at IRIT, covering data preparation, model training, multimodal fusion, evaluation, and post-hoc explainability.',
     interesting:
@@ -76,7 +73,6 @@ export const PROJECTS_DATA: ProjectItem[] = [
     date: '2024',
     status: 'Coursework',
     tags: ['Classical ML', 'kNN', 'Model analysis', 'scikit-learn'],
-    kind: 'Classical ML',
     role:
       'Designed a sequence of introductory machine-learning experiments around the Waveform dataset, with k-nearest neighbours as the main object of study.',
     interesting:
@@ -97,7 +93,6 @@ export const PROJECTS_DATA: ProjectItem[] = [
     date: '2024',
     status: 'Coursework',
     tags: ['Data mining', 'R', 'Topic modelling', 'Text mining'],
-    kind: 'Data mining',
     role:
       'Built an end-to-end data-mining analysis in R, from exploratory analysis and preprocessing through unsupervised text-mining methods.',
     interesting:
@@ -118,7 +113,6 @@ export const PROJECTS_DATA: ProjectItem[] = [
 export const PROJECTS_DATA_FR: ProjectItem[] = [
   {
     ...PROJECTS_DATA[0],
-    kind: 'Travaux en cours',
     status: 'En cours',
     tags: [
       'Analyse des poids',
@@ -135,9 +129,7 @@ export const PROJECTS_DATA_FR: ProjectItem[] = [
   },
   {
     ...PROJECTS_DATA[1],
-    kind: 'Travaux en cours',
-    date: 'En préparation',
-    status: 'Manuscrit',
+    status: 'En préparation',
     tags: [
       'Variétés riemanniennes',
       'Modes propres de Laplace-Beltrami',
@@ -153,7 +145,6 @@ export const PROJECTS_DATA_FR: ProjectItem[] = [
   },
   {
     ...PROJECTS_DATA[2],
-    kind: 'Recherche académique',
     status: 'Publié',
     tags: ['ML multimodal', 'Explicabilité', 'IRMf', 'TSA'],
     role:
@@ -177,7 +168,6 @@ export const PROJECTS_DATA_FR: ProjectItem[] = [
   },
   {
     ...PROJECTS_DATA[3],
-    kind: 'Machine Learning classique',
     status: 'Projet académique',
     tags: ['ML classique', 'kNN', 'Analyse de modèles', 'scikit-learn'],
     role:
@@ -189,7 +179,6 @@ export const PROJECTS_DATA_FR: ProjectItem[] = [
   },
   {
     ...PROJECTS_DATA[4],
-    kind: 'Fouille de données',
     status: 'Projet académique',
     tags: ['Fouille de données', 'R', 'Modélisation thématique', 'Fouille de texte'],
     role:

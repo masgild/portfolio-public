@@ -20,7 +20,6 @@ export interface ProjectItem {
   status: string;
   tags: string[];
   link?: string;
-  kind?: string;
   role?: string;
   interesting?: string;
   links?: LinkItem[];

@@ -1,6 +1,5 @@
 import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { MapPin } from 'lucide-react';
 import OrganizationLogos from '@/components/OrganizationLogos';
 import { useLanguage } from '@/app/LanguageContext';
 
@@ -27,10 +26,6 @@ export default function Home() {
           <OrganizationLogos organization="LIRMM" variant="affiliation" />
           <span className="sr-only">LIRMM</span>
         </a>
-        <span className="affiliation-location">
-          <MapPin size={13} strokeWidth={1.7} aria-hidden="true" />
-          <span>Montpellier, France</span>
-        </span>
       </div>
 
       <section className="academic-introduction" aria-label={fr ? 'Biographie' : 'Bio'}>
