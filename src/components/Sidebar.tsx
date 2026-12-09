@@ -1,5 +1,5 @@
 import { NavLink, Link } from 'react-router-dom';
-import { FileText, FolderOpen, Github, GraduationCap, Home, IdCard, Linkedin, Moon, Sun } from 'lucide-react';
+import { BookOpen, FileText, FolderOpen, Github, GraduationCap, Home, IdCard, Linkedin, Moon, Sun } from 'lucide-react';
 import { useLanguage } from '@/app/LanguageContext';
 
 const profilePicUrl = `${import.meta.env.BASE_URL}profile.jpeg`;
@@ -13,7 +13,8 @@ interface SidebarProps {
 const NAVIGATION = [
   { key: 'home', to: '/', icon: Home },
   { key: 'cv', to: '/cv', icon: FileText },
-  { key: 'projects', to: '/projects', icon: FolderOpen }
+  { key: 'projects', to: '/projects', icon: FolderOpen },
+  { key: 'publications', to: '/publications', icon: BookOpen }
 ] as const;
 
 export default function Sidebar({ theme, toggleTheme, toggleLanguage }: SidebarProps) {

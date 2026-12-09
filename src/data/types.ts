@@ -59,6 +59,8 @@ export interface PublicationItem {
   authors: string;
   summary: string;
   category: 'peer-reviewed' | 'wip' | 'thesis';
+  badge?: string;
+  bibtex?: string;
   links: LinkItem[];
 }
 

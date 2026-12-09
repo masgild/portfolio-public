@@ -4,23 +4,38 @@ import {
   ArrowUpRight,
   Check,
   Copy,
+  FileText,
   Github,
   GraduationCap,
   IdCard,
   Linkedin,
   Mail,
-  MapPin
+  MapPin,
+  Quote
 } from 'lucide-react';
 import {
   ExperienceItem,
   LinkItem,
   ProjectItem,
+  PublicationItem,
   SiteProfile,
   VolunteerItem
 } from '@/data/types';
 import { useLanguage } from '@/app/LanguageContext';
 
 const isExternalUrl = (url: string) => /^(https?:|mailto:)/.test(url);
+
+function iconForLink(link: LinkItem) {
+  const url = link.url.toLowerCase();
+  const label = link.label.toLowerCase();
+  if (url.startsWith('mailto:') || label.includes('email') || label.includes('e-mail')) return Mail;
+  if (url.includes('github.com') || label.includes('github') || label.includes('code')) return Github;
+  if (url.endsWith('.pdf') || label.includes('pdf') || label.includes('paper') || label.includes('article')) return FileText;
+  if (label.includes('linkedin')) return Linkedin;
+  if (label.includes('scholar')) return GraduationCap;
+  if (label.includes('orcid')) return IdCard;
+  return ArrowUpRight;
+}
 
 export const SmartLink: React.FC<{
   link: LinkItem;
@@ -128,15 +143,19 @@ export const ProjectPreview: React.FC<{
 
       {links.length > 0 && (
         <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
-          {links.map((link) => (
-            <SmartLink
-              key={link.url}
-              link={link}
-              className="editorial-link inline-flex min-h-8 items-center text-sm"
-            >
-              {link.label}
-            </SmartLink>
-          ))}
+          {links.map((link) => {
+            const Icon = iconForLink(link);
+            return (
+              <SmartLink
+                key={link.url}
+                link={link}
+                className="editorial-link inline-flex min-h-8 items-center gap-1.5 text-sm"
+              >
+                <Icon size={14} strokeWidth={1.7} aria-hidden="true" />
+                <span>{link.label}</span>
+              </SmartLink>
+            );
+          })}
         </div>
       )}
     </article>
@@ -180,14 +199,18 @@ export const ExperienceEntry: React.FC<{
         ))}
       </div>
     )}
-    {item.link && (
-      <SmartLink
-        link={item.link}
-        className="editorial-link mt-3 inline-flex items-center text-sm"
-      >
-        <span>{item.link.label}</span>
-      </SmartLink>
-    )}
+    {item.link && (() => {
+      const Icon = iconForLink(item.link);
+      return (
+        <SmartLink
+          link={item.link}
+          className="editorial-link mt-3 inline-flex items-center gap-1.5 text-sm"
+        >
+          <Icon size={14} strokeWidth={1.7} aria-hidden="true" />
+          <span>{item.link.label}</span>
+        </SmartLink>
+      );
+    })()}
   </article>
 );
 
@@ -254,14 +277,116 @@ export const CopyEmailButton: React.FC<{ email: string; labels?: { copy: string;
   );
 };
 
-const iconForLink = (label: string) => {
-  const normalized = label.toLowerCase();
-  if (normalized.includes('email') || normalized.includes('e-mail')) return Mail;
-  if (normalized.includes('github')) return Github;
-  if (normalized.includes('linkedin')) return Linkedin;
-  if (normalized.includes('scholar')) return GraduationCap;
-  if (normalized.includes('orcid')) return IdCard;
-  return ArrowUpRight;
+const SELF_AUTHOR = 'Meryem Ben Yahia';
+
+const renderAuthors = (authors: string) => {
+  if (!authors.includes(SELF_AUTHOR)) return authors;
+  const parts = authors.split(SELF_AUTHOR);
+  return (
+    <>
+      {parts.map((part, index) => (
+        <React.Fragment key={`${part}-${index}`}>
+          {part}
+          {index < parts.length - 1 && (
+            <span className="font-medium text-stone-700 dark:text-stone-300">{SELF_AUTHOR}</span>
+          )}
+        </React.Fragment>
+      ))}
+    </>
+  );
+};
+
+export const PublicationCard: React.FC<{
+  publication: PublicationItem;
+  headingLevel?: 'h3' | 'h4';
+}> = ({ publication, headingLevel = 'h3' }) => {
+  const { t } = useLanguage();
+  const [showBibtex, setShowBibtex] = useState(false);
+  const [copiedBibtex, setCopiedBibtex] = useState(false);
+  const HeadingTag = headingLevel;
+  const hasActions = Boolean(publication.badge || publication.links.length > 0 || publication.bibtex);
+
+  const copyBibtex = async () => {
+    if (!publication.bibtex) return;
+    try {
+      await navigator.clipboard.writeText(publication.bibtex);
+      setCopiedBibtex(true);
+      window.setTimeout(() => setCopiedBibtex(false), 1800);
+    } catch {
+      setCopiedBibtex(false);
+    }
+  };
+
+  return (
+    <article className="border-t border-stone-200/80 py-5 first:border-t-0 first:pt-0 dark:border-stone-800/80">
+      <div className="cv-entry-heading">
+        <HeadingTag className="cv-entry-title font-sans text-lg font-semibold leading-snug text-stone-900 dark:text-stone-100">
+          {publication.title}
+        </HeadingTag>
+        <p className="cv-entry-date text-sm text-stone-500 dark:text-stone-400">
+          {publication.year}
+        </p>
+      </div>
+      <p className="mt-1 text-sm font-medium text-stone-700 dark:text-stone-300">
+        {publication.venue}
+      </p>
+      <p className="mt-1 text-sm text-stone-500 dark:text-stone-400">
+        {renderAuthors(publication.authors)}
+      </p>
+      <p className="mt-2 text-base leading-relaxed text-stone-700 dark:text-stone-300">
+        {publication.summary}
+      </p>
+      {hasActions && (
+        <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2">
+          {publication.badge && <Tag>{publication.badge}</Tag>}
+          {publication.links.map((link) => {
+            const Icon = iconForLink(link);
+            return (
+              <SmartLink
+                key={link.label}
+                link={link}
+                className="editorial-link inline-flex min-h-7 items-center gap-1.5 text-sm"
+              >
+                <Icon size={14} strokeWidth={1.7} aria-hidden="true" />
+                <span>{link.label}</span>
+              </SmartLink>
+            );
+          })}
+          {publication.bibtex && (
+            <button
+              type="button"
+              aria-expanded={showBibtex}
+              onClick={() => setShowBibtex((value) => !value)}
+              className="editorial-link inline-flex min-h-7 items-center gap-1.5 text-sm"
+            >
+              <Quote size={14} strokeWidth={1.7} aria-hidden="true" />
+              <span>{showBibtex ? t.common.hideBibtex : t.common.bibtex}</span>
+            </button>
+          )}
+        </div>
+      )}
+      {showBibtex && publication.bibtex && (
+        <div className="mt-3 rounded-sm border border-stone-200/80 bg-stone-50 p-3 dark:border-stone-800 dark:bg-stone-900/60">
+          <div className="mb-2 flex items-center justify-end">
+            <button
+              type="button"
+              onClick={copyBibtex}
+              className="inline-flex min-h-7 items-center gap-1.5 rounded-sm border border-stone-300 bg-transparent px-2 py-1 text-xs text-stone-600 hover:border-accent-400 hover:text-accent-700 dark:border-stone-700 dark:text-stone-300 dark:hover:border-accent-500 dark:hover:text-accent-300"
+            >
+              {copiedBibtex ? <Check size={12} aria-hidden="true" /> : <Copy size={12} aria-hidden="true" />}
+              <span>{copiedBibtex ? t.common.copied : t.common.copyBibtex}</span>
+              <span className="sr-only" role="status" aria-live="polite">
+                {copiedBibtex ? t.common.copied : ''}
+              </span>
+            </button>
+          </div>
+          <pre className="overflow-x-auto font-mono text-xs leading-relaxed text-stone-700 dark:text-stone-300">
+            <code>{publication.bibtex}</code>
+          </pre>
+        </div>
+      )}
+    </article>
+  );
 };
 
 export const ContactLinks: React.FC<{
@@ -275,7 +400,7 @@ export const ContactLinks: React.FC<{
     </p>
     <div className="flex flex-wrap gap-3">
       {profile.links.filter((link) => isExternalUrl(link.url)).map((link) => {
-        const Icon = iconForLink(link.label);
+        const Icon = iconForLink(link);
         return (
           <SmartLink
             key={link.label}

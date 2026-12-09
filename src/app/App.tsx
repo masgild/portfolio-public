@@ -4,6 +4,7 @@ import Sidebar from '@/components/Sidebar';
 import { LanguageProvider } from './LanguageContext';
 import { dictionary, Language } from '@/data/i18n';
 import Home from '@/pages/Home';
+import Publications from '@/pages/Publications';
 import CV from '@/pages/CV';
 import Projects from '@/pages/Projects';
 import NotFound from '@/pages/NotFound';
@@ -88,6 +89,7 @@ function AppContent() {
           <RouteScroll />
           <Routes>
             <Route path="/" element={<Home />} />
+            <Route path="/publications" element={<Publications />} />
             <Route path="/cv" element={<CV />} />
             <Route path="/projects" element={<Projects />} />
             <Route path="*" element={<NotFound />} />

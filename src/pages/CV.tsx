@@ -1,51 +1,15 @@
-import React, { useEffect } from 'react';
+import { useEffect } from 'react';
 import { Printer } from 'lucide-react';
 import {
   ContactLinks,
   ExperienceEntry,
+  PublicationCard,
   SectionHeading,
-  SmartLink,
   Tag,
   VolunteerEntry
 } from '../components/Editorial';
 import { useLanguage } from '@/app/LanguageContext';
 import { LOCALIZED_CONTENT } from '@/data/constants';
-import { PublicationItem } from '@/data/types';
-
-const PublicationCard: React.FC<{ publication: PublicationItem }> = ({ publication }) => (
-  <article className="border-t border-stone-200/80 py-5 first:border-t-0 first:pt-0 dark:border-stone-800/80">
-    <div className="cv-entry-heading">
-      <h4 className="cv-entry-title font-sans text-lg font-semibold leading-snug text-stone-900 dark:text-stone-100">
-        {publication.title}
-      </h4>
-      <p className="cv-entry-date text-sm text-stone-500 dark:text-stone-400">
-        {publication.year}
-      </p>
-    </div>
-    <p className="mt-1 text-sm font-medium text-stone-700 dark:text-stone-300">
-      {publication.venue}
-    </p>
-    <p className="mt-1 text-sm text-stone-500 dark:text-stone-400">
-      {publication.authors}
-    </p>
-    <p className="mt-2 text-base leading-relaxed text-stone-700 dark:text-stone-300">
-      {publication.summary}
-    </p>
-    {publication.links.length > 0 && (
-      <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
-        {publication.links.map((link) => (
-          <SmartLink
-            key={link.label}
-            link={link}
-            className="editorial-link inline-flex min-h-8 items-center text-sm"
-          >
-            {link.label}
-          </SmartLink>
-        ))}
-      </div>
-    )}
-  </article>
-);
 
 const CV = () => {
   const { language, t } = useLanguage();
@@ -116,7 +80,7 @@ const CV = () => {
               </h3>
               <div>
                 {peerReviewed.map((publication) => (
-                  <PublicationCard key={publication.title} publication={publication} />
+                  <PublicationCard key={publication.title} publication={publication} headingLevel="h4" />
                 ))}
               </div>
             </div>
@@ -126,7 +90,7 @@ const CV = () => {
               </h3>
               <div>
                 {worksAndTheses.map((publication) => (
-                  <PublicationCard key={publication.title} publication={publication} />
+                  <PublicationCard key={publication.title} publication={publication} headingLevel="h4" />
                 ))}
               </div>
             </div>
