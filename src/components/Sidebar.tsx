@@ -24,10 +24,10 @@ export default function Sidebar({ theme, toggleTheme, toggleLanguage }: SidebarP
   const lastUpdated = __LAST_UPDATED__ ? new Date(__LAST_UPDATED__) : null;
   const lastUpdatedMonth = lastUpdated
     ? new Intl.DateTimeFormat(language === 'fr' ? 'fr-FR' : 'en-GB', {
-      month: 'long',
-      year: 'numeric',
-      timeZone: 'Europe/Paris'
-    }).format(lastUpdated)
+        month: 'long',
+        year: 'numeric',
+        timeZone: 'Europe/Paris'
+      }).format(lastUpdated)
     : null;
 
   return (
