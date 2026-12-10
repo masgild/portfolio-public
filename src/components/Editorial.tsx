@@ -23,6 +23,7 @@ import {
   VolunteerItem
 } from '@/data/types';
 import { useLanguage } from '@/app/LanguageContext';
+import OrganizationLogos from './OrganizationLogos';
 
 const isExternalUrl = (url: string) => /^(https?:|mailto:)/.test(url);
 
@@ -166,16 +167,19 @@ export const ExperienceEntry: React.FC<{
         <h3 className="font-sans text-lg font-semibold leading-snug text-[#1f2429] dark:text-stone-100">
           {item.title}
         </h3>
-        <p className="mt-0.5 text-base font-semibold text-[#1f2429] dark:text-stone-200">
-          {item.orgUrl ? (
-            <a href={item.orgUrl} target="_blank" rel="noopener noreferrer" className="editorial-link font-semibold">
-              {item.org}
-            </a>
-          ) : (
-            item.org
-          )}
-          <span className="font-normal text-stone-400 dark:text-stone-600"> · </span>
-          <span className="text-sm font-normal text-stone-500 dark:text-stone-400">{item.location}</span>
+        <p className="cv-organization mt-0.5 text-base font-semibold text-[#1f2429] dark:text-stone-200">
+          <OrganizationLogos organization={item.org} />
+          <span>
+            {item.orgUrl ? (
+              <a href={item.orgUrl} target="_blank" rel="noopener noreferrer" className="editorial-link font-semibold">
+                {item.org}
+              </a>
+            ) : (
+              item.org
+            )}
+            <span className="font-normal text-stone-400 dark:text-stone-600"> · </span>
+            <span className="text-sm font-normal text-stone-500 dark:text-stone-400">{item.location}</span>
+          </span>
         </p>
       </div>
       <p className="cv-entry-date text-sm text-stone-600 dark:text-stone-400">{item.date}</p>
@@ -212,7 +216,10 @@ export const ExperienceEntry: React.FC<{
 export const VolunteerEntry: React.FC<{ item: VolunteerItem }> = ({ item }) => (
   <article>
     <div className="cv-entry-heading">
-      <h3 className="cv-entry-title font-sans text-lg font-semibold leading-snug text-[#1f2429] dark:text-stone-100">{item.org}</h3>
+      <h3 className="cv-entry-title cv-organization font-sans text-lg font-semibold leading-snug text-[#1f2429] dark:text-stone-100">
+        <OrganizationLogos organization={item.org} />
+        <span>{item.org}</span>
+      </h3>
       <p className="cv-entry-date text-sm text-stone-600 dark:text-stone-400">{item.date}</p>
     </div>
     <p className="mt-0.5 text-sm font-medium text-[#343A40] dark:text-stone-300">{item.role}</p>

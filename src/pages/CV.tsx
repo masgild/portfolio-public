@@ -10,6 +10,7 @@ import {
 } from '../components/Editorial';
 import { useLanguage } from '@/app/LanguageContext';
 import { LOCALIZED_CONTENT } from '@/data/constants';
+import OrganizationLogos from '@/components/OrganizationLogos';
 
 const CV = () => {
   const { language, t } = useLanguage();
@@ -143,8 +144,9 @@ const CV = () => {
               {localizedContent.education.map((item) => (
                 <article key={`${item.school}-${item.program}`}>
                   <div className="cv-entry-heading">
-                    <h3 className="cv-entry-title font-sans text-lg font-semibold leading-snug text-[#1f2429] dark:text-stone-100">
-                      {item.school}
+                    <h3 className="cv-entry-title cv-organization font-sans text-lg font-semibold leading-snug text-[#1f2429] dark:text-stone-100">
+                      <OrganizationLogos organization={item.school} />
+                      <span>{item.school}</span>
                     </h3>
                     {item.date && (
                       <p className="cv-entry-date text-sm text-stone-600 dark:text-stone-400">

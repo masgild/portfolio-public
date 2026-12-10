@@ -16,7 +16,7 @@ export default function OrganizationLogos({ organization, variant = 'inline' }: 
           <img
             src={logo.src}
             alt=""
-            loading={variant === 'affiliation' ? 'eager' : 'lazy'}
+            loading="eager"
             decoding="async"
           />
         </span>

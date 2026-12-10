@@ -374,6 +374,16 @@
     gap: 4px 24px;
   }
 
+  .cv-organization {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .cv-organization > span:last-child {
+    min-width: 0;
+  }
+
   .cv-entry-title {
     min-width: 0;
     overflow-wrap: break-word;
