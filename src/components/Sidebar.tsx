@@ -1,5 +1,5 @@
 import { NavLink, Link } from 'react-router-dom';
-import { BookOpen, FileText, FolderOpen, Github, GraduationCap, Home, IdCard, Linkedin, Mail, MapPin, Moon, Sun } from 'lucide-react';
+import { BookOpen, FileText, FolderOpen, Github, GraduationCap, Home, IdCard, Linkedin, Mail, Moon, Sun } from 'lucide-react';
 import { useLanguage } from '@/app/LanguageContext';
 
 const profilePicUrl = `${import.meta.env.BASE_URL}profile.jpeg`;
@@ -24,10 +24,10 @@ export default function Sidebar({ theme, toggleTheme, toggleLanguage }: SidebarP
   const lastUpdated = __LAST_UPDATED__ ? new Date(__LAST_UPDATED__) : null;
   const lastUpdatedMonth = lastUpdated
     ? new Intl.DateTimeFormat(language === 'fr' ? 'fr-FR' : 'en-GB', {
-        month: 'long',
-        year: 'numeric',
-        timeZone: 'Europe/Paris'
-      }).format(lastUpdated)
+      month: 'long',
+      year: 'numeric',
+      timeZone: 'Europe/Paris'
+    }).format(lastUpdated)
     : null;
 
   return (
@@ -38,11 +38,6 @@ export default function Sidebar({ theme, toggleTheme, toggleLanguage }: SidebarP
         </Link>
         <div className="sidebar-identity">
           <Link to="/" className="sidebar-name">{profile.name}</Link>
-          <p className="sidebar-role">{language === 'fr' ? 'Ingénieure de recherche' : 'Research engineer'}<br />Machine learning</p>
-          <p className="sidebar-location">
-            <MapPin size={14} strokeWidth={1.7} aria-hidden="true" />
-            <span>{profile.location}</span>
-          </p>
           <div className="sidebar-emails">
             <Mail size={14} strokeWidth={1.7} aria-hidden="true" />
             <div className="sidebar-email-list">
