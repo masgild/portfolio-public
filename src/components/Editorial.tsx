@@ -72,12 +72,12 @@ export const SectionHeading: React.FC<{
   title: string;
   subtitle?: string;
 }> = ({ id, title, subtitle }) => (
-  <header id={id} className="mb-4 scroll-mt-8 border-b border-stone-200 pb-2 dark:border-stone-800/80">
-    <h2 className="font-sans text-[22px] font-normal leading-snug text-stone-900 dark:text-stone-100">
+  <header id={id} className="mb-5 scroll-mt-16 border-b border-stone-200 pb-2 dark:border-stone-800/80">
+    <h2 className="font-serif text-[24px] font-medium leading-snug tracking-[-0.01em] text-[#1f2429] dark:text-stone-100">
       {title}
     </h2>
     {subtitle && (
-      <p className="mt-2 text-base leading-relaxed text-stone-600 dark:text-stone-400">
+      <p className="mt-2 text-base leading-relaxed text-[#343A40] dark:text-stone-400">
         {subtitle}
       </p>
     )}
@@ -160,27 +160,27 @@ export const ProjectPreview: React.FC<{
 export const ExperienceEntry: React.FC<{
   item: ExperienceItem;
 }> = ({ item }) => (
-  <article className="border-t border-stone-200 py-5 first:border-t-0 first:pt-0 dark:border-stone-800/80">
+  <article>
     <div className="cv-entry-heading">
       <div className="cv-entry-title">
-        <h3 className="font-sans text-lg font-semibold leading-snug text-stone-900 dark:text-stone-100">
+        <h3 className="font-sans text-lg font-semibold leading-snug text-[#1f2429] dark:text-stone-100">
           {item.title}
         </h3>
-        <p className="mt-1 text-sm text-stone-700 dark:text-stone-300">
+        <p className="mt-0.5 text-base font-semibold text-[#1f2429] dark:text-stone-200">
           {item.orgUrl ? (
-            <a href={item.orgUrl} target="_blank" rel="noopener noreferrer" className="editorial-link">
+            <a href={item.orgUrl} target="_blank" rel="noopener noreferrer" className="editorial-link font-semibold">
               {item.org}
             </a>
           ) : (
             item.org
           )}
-          <span className="text-stone-400 dark:text-stone-600"> · </span>
-          {item.location}
+          <span className="font-normal text-stone-400 dark:text-stone-600"> · </span>
+          <span className="text-sm font-normal text-stone-500 dark:text-stone-400">{item.location}</span>
         </p>
       </div>
       <p className="cv-entry-date text-sm text-stone-600 dark:text-stone-400">{item.date}</p>
     </div>
-    <ul className="mt-3 list-disc space-y-1 pl-5 text-base leading-relaxed text-stone-700 marker:text-stone-400 dark:text-stone-300">
+    <ul className="mt-2.5 list-disc space-y-1 pl-5 text-base leading-relaxed text-[#343A40] marker:text-stone-400 dark:text-stone-300">
       {item.bullets.map((bullet) => (
         <li key={bullet}>
           {bullet}
@@ -210,13 +210,13 @@ export const ExperienceEntry: React.FC<{
 );
 
 export const VolunteerEntry: React.FC<{ item: VolunteerItem }> = ({ item }) => (
-  <article className="border-t border-stone-200 py-4 first:border-t-0 first:pt-0 dark:border-stone-800/80">
+  <article>
     <div className="cv-entry-heading">
-      <h3 className="cv-entry-title font-sans text-lg font-semibold leading-snug text-stone-900 dark:text-stone-100">{item.org}</h3>
+      <h3 className="cv-entry-title font-sans text-lg font-semibold leading-snug text-[#1f2429] dark:text-stone-100">{item.org}</h3>
       <p className="cv-entry-date text-sm text-stone-600 dark:text-stone-400">{item.date}</p>
     </div>
-    <p className="mt-1 text-sm font-medium text-stone-700 dark:text-stone-300">{item.role}</p>
-    <p className="mt-2 text-base leading-relaxed text-stone-700 dark:text-stone-300">{item.description}</p>
+    <p className="mt-0.5 text-sm font-medium text-[#343A40] dark:text-stone-300">{item.role}</p>
+    <p className="mt-2 text-base leading-relaxed text-[#343A40] dark:text-stone-300">{item.description}</p>
     {item.highlight && (
       <p className="mt-2 text-sm leading-relaxed text-stone-600 dark:text-stone-400">
         <span className="font-semibold text-stone-700 dark:text-stone-300">
@@ -283,7 +283,7 @@ const renderAuthors = (authors: string) => {
         <React.Fragment key={`${part}-${index}`}>
           {part}
           {index < parts.length - 1 && (
-            <span className="font-medium text-stone-700 dark:text-stone-300">{SELF_AUTHOR}</span>
+            <strong className="font-bold text-[#1f2429] dark:text-stone-100">{SELF_AUTHOR}</strong>
           )}
         </React.Fragment>
       ))}
@@ -315,22 +315,22 @@ export const PublicationCard: React.FC<{
   };
 
   return (
-    <article className="border-t border-stone-200 py-5 first:border-t-0 first:pt-0 dark:border-stone-800/80">
+    <article>
       <div className="cv-entry-heading">
-        <HeadingTag className="cv-entry-title font-sans text-lg font-semibold leading-snug text-stone-900 dark:text-stone-100">
+        <HeadingTag className="cv-entry-title font-sans text-[18px] font-semibold leading-snug text-[#1f2429] dark:text-stone-100">
           {publication.title}
         </HeadingTag>
         <p className="cv-entry-date text-sm text-stone-600 dark:text-stone-400">
           {publication.year}
         </p>
       </div>
-      <p className="mt-1 text-sm font-medium text-stone-700 dark:text-stone-300">
+      <p className="mt-1 text-sm italic text-[#343A40] dark:text-stone-300">
         {publication.venue}
       </p>
-      <p className="mt-1 text-sm text-stone-600 dark:text-stone-400">
+      <p className="mt-1 text-sm text-[#343A40] dark:text-stone-400">
         {renderAuthors(publication.authors)}
       </p>
-      <p className="mt-2 text-base leading-relaxed text-stone-700 dark:text-stone-300">
+      <p className="mt-2 text-base leading-relaxed text-[#343A40] dark:text-stone-300">
         {publication.summary}
       </p>
       {hasActions && (

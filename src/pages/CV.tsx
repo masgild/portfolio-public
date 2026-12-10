@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Printer } from 'lucide-react';
 import {
   ContactLinks,
@@ -21,11 +21,44 @@ const CV = () => {
     document.title = `Meryem Ben Yahia | ${t.cv.title}`;
   }, [t.cv.title]);
   const profile = t.profile;
+  const sectionIds = ['experience', 'publications', 'education', 'skills', 'volunteering', 'contact'] as const;
+  const [activeSection, setActiveSection] = useState<string>('experience');
+
+  useEffect(() => {
+    const elements = sectionIds
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => el !== null);
+    if (elements.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        if (visible.length > 0) {
+          setActiveSection(visible[0].target.id);
+        }
+      },
+      { rootMargin: '-18% 0px -65% 0px', threshold: 0 }
+    );
+
+    elements.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, [language]);
+
+  const navItems = [
+    ['experience', t.cv.experience],
+    ['publications', t.cv.publications],
+    ['education', t.cv.education],
+    ['skills', t.cv.skills],
+    ['volunteering', t.cv.volunteering],
+    ['contact', t.common.contact]
+  ] as const;
 
   return (
     <div className="page-shell cv-page">
       <div className="page-inner">
-        <header className="page-header">
+        <header className="page-header border-b-0 pb-4">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <h1 className="page-title">
               {t.cv.title}
@@ -42,155 +75,160 @@ const CV = () => {
           <p className="page-intro">
             {t.cv.intro}
           </p>
-          <nav aria-label={language === 'fr' ? 'Sections du CV' : 'CV sections'} className="mt-4 flex flex-wrap gap-x-4 gap-y-1">
-            {[
-              ['#experience', t.cv.experience],
-              ['#publications', t.cv.publications],
-              ['#education', t.cv.education],
-              ['#skills', t.cv.skills],
-              ['#volunteering', t.cv.volunteering],
-              ['#contact', t.common.contact]
-            ].map(([href, label]) => (
+        </header>
+
+        <nav
+          aria-label={language === 'fr' ? 'Sections du CV' : 'CV sections'}
+          className="cv-sticky-nav sticky top-0 z-20 -mx-1 flex flex-wrap gap-x-5 gap-y-1 border-b border-stone-200 bg-white/95 px-1 py-2.5 backdrop-blur-xs dark:border-stone-800/80 dark:bg-[#191c20]/95"
+        >
+          {navItems.map(([id, label]) => {
+            const isActive = activeSection === id;
+            return (
               <a
-                key={href}
-                href={href}
-                className="editorial-link inline-flex min-h-8 items-center text-sm"
+                key={id}
+                href={`#${id}`}
+                onClick={() => setActiveSection(id)}
+                aria-current={isActive ? 'location' : undefined}
+                className={`inline-flex min-h-8 items-center border-b-2 text-sm transition-colors ${
+                  isActive
+                    ? 'border-[#285B87] font-semibold text-[#285B87] dark:border-[#9fc4e9] dark:text-[#9fc4e9]'
+                    : 'border-transparent text-stone-600 hover:text-[#285B87] dark:text-stone-400 dark:hover:text-[#9fc4e9]'
+                }`}
               >
                 {label}
               </a>
-            ))}
-          </nav>
-        </header>
+            );
+          })}
+        </nav>
 
-        <section className="pt-7 pb-4">
-          <SectionHeading id="experience" title={t.cv.experience} />
-          <div>
-            {localizedContent.experiences.map((item) => (
-              <ExperienceEntry key={`${item.org}-${item.title}`} item={item} />
-            ))}
-          </div>
-        </section>
+        <div className="mt-8 space-y-8">
+          <section>
+            <SectionHeading id="experience" title={t.cv.experience} />
+            <div className="space-y-5">
+              {localizedContent.experiences.map((item) => (
+                <ExperienceEntry key={`${item.org}-${item.title}`} item={item} />
+              ))}
+            </div>
+          </section>
 
-        <section className="py-4">
-          <SectionHeading id="publications" title={t.cv.publications} />
-          <div className="space-y-6">
-            <div>
-              <h3 className="mb-3 text-xs font-semibold uppercase tracking-wider text-stone-600 dark:text-stone-400">
-                {t.cv.peerReviewed}
-              </h3>
+          <section>
+            <SectionHeading id="publications" title={t.cv.publications} />
+            <div className="space-y-6">
               <div>
-                {peerReviewed.map((publication) => (
-                  <PublicationCard key={publication.title} publication={publication} headingLevel="h4" />
-                ))}
+                <h3 className="mb-3 text-xs font-semibold uppercase tracking-wider text-stone-600 dark:text-stone-400">
+                  {t.cv.peerReviewed}
+                </h3>
+                <div className="space-y-5">
+                  {peerReviewed.map((publication) => (
+                    <PublicationCard key={publication.title} publication={publication} headingLevel="h4" />
+                  ))}
+                </div>
+              </div>
+              <div>
+                <h3 className="mb-3 text-xs font-semibold uppercase tracking-wider text-stone-600 dark:text-stone-400">
+                  {t.cv.worksInProgress}
+                </h3>
+                <div className="space-y-5">
+                  {worksAndTheses.map((publication) => (
+                    <PublicationCard key={publication.title} publication={publication} headingLevel="h4" />
+                  ))}
+                </div>
               </div>
             </div>
-            <div>
-              <h3 className="mb-3 text-xs font-semibold uppercase tracking-wider text-stone-600 dark:text-stone-400">
-                {t.cv.worksInProgress}
-              </h3>
-              <div>
-                {worksAndTheses.map((publication) => (
-                  <PublicationCard key={publication.title} publication={publication} headingLevel="h4" />
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
+          </section>
 
-        <section className="py-4">
-          <SectionHeading id="education" title={t.cv.education} />
-          <div>
-            {localizedContent.education.map((item) => (
-              <article
-                key={`${item.school}-${item.program}`}
-                className="border-t border-stone-200 py-5 first:border-t-0 first:pt-0 dark:border-stone-800/80"
-              >
-                <div className="cv-entry-heading">
-                  <h3 className="cv-entry-title font-sans text-lg font-semibold leading-snug text-stone-900 dark:text-stone-100">
-                    {item.school}
-                  </h3>
-                  {item.date && (
-                    <p className="cv-entry-date text-sm text-stone-600 dark:text-stone-400">
-                      {item.date}
+          <section>
+            <SectionHeading id="education" title={t.cv.education} />
+            <div className="space-y-5">
+              {localizedContent.education.map((item) => (
+                <article key={`${item.school}-${item.program}`}>
+                  <div className="cv-entry-heading">
+                    <h3 className="cv-entry-title font-sans text-lg font-semibold leading-snug text-[#1f2429] dark:text-stone-100">
+                      {item.school}
+                    </h3>
+                    {item.date && (
+                      <p className="cv-entry-date text-sm text-stone-600 dark:text-stone-400">
+                        {item.date}
+                      </p>
+                    )}
+                  </div>
+                  <p className="mt-0.5 text-base font-medium text-[#343A40] dark:text-stone-300">
+                    {item.program}
+                  </p>
+                  <p className="mt-2 text-base leading-relaxed text-[#343A40] dark:text-stone-300">
+                    {item.details}
+                  </p>
+                  {item.courses && (
+                    <p className="mt-2 text-sm leading-relaxed text-stone-600 dark:text-stone-400">
+                      <span className="font-semibold text-[#343A40] dark:text-stone-300">
+                        {t.common.courses}:{' '}
+                      </span>
+                      {item.courses}
                     </p>
                   )}
-                </div>
-                <p className="mt-1 text-base font-medium text-stone-700 dark:text-stone-300">
-                  {item.program}
-                </p>
-                <p className="mt-2 text-base leading-relaxed text-stone-700 dark:text-stone-300">
-                  {item.details}
-                </p>
-                {item.courses && (
-                  <p className="mt-2 text-sm leading-relaxed text-stone-600 dark:text-stone-400">
-                    <span className="font-semibold text-stone-700 dark:text-stone-300">
-                      {t.common.courses}:{' '}
-                    </span>
-                    {item.courses}
-                  </p>
-                )}
-                {item.awards && (
-                  <div className="mt-3 flex flex-wrap gap-1.5">
-                    {item.awards.map((award) => (
-                      <Tag key={award}>{award}</Tag>
-                    ))}
+                  {item.awards && (
+                    <div className="mt-3 flex flex-wrap gap-1.5">
+                      {item.awards.map((award) => (
+                        <Tag key={award}>{award}</Tag>
+                      ))}
+                    </div>
+                  )}
+                  {item.note && (
+                    <p className="mt-2 text-sm text-stone-600 dark:text-stone-400">
+                      {item.note}
+                    </p>
+                  )}
+                  {item.accreditation && (
+                    <p className="mt-2 text-sm text-stone-600 dark:text-stone-400">
+                      {t.common.accreditation}: {item.accreditation}
+                    </p>
+                  )}
+                </article>
+              ))}
+            </div>
+          </section>
+
+          <section>
+            <SectionHeading id="skills" title={t.cv.skills} />
+            <dl className="space-y-3">
+              {localizedContent.skillGroups.map((group, index) => {
+                const label = t.skillGroups[index] ?? group.label;
+
+                return (
+                  <div key={label} className="grid gap-1 sm:grid-cols-[10rem_1fr] sm:gap-4">
+                    <dt className="text-base font-semibold text-[#1f2429] dark:text-stone-300">
+                      {label}
+                    </dt>
+                    <dd className="text-base leading-relaxed text-[#343A40] dark:text-stone-400">
+                      {group.items.join(', ')}
+                    </dd>
                   </div>
-                )}
-                {item.note && (
-                  <p className="mt-2 text-sm text-stone-600 dark:text-stone-400">
-                    {item.note}
-                  </p>
-                )}
-                {item.accreditation && (
-                  <p className="mt-2 text-sm text-stone-600 dark:text-stone-400">
-                    {t.common.accreditation}: {item.accreditation}
-                  </p>
-                )}
-              </article>
-            ))}
-          </div>
-        </section>
+                );
+              })}
+            </dl>
+          </section>
 
-        <section className="py-4">
-          <SectionHeading id="skills" title={t.cv.skills} />
-          <dl className="space-y-3">
-            {localizedContent.skillGroups.map((group, index) => {
-              const label = t.skillGroups[index] ?? group.label;
+          <section>
+            <SectionHeading id="volunteering" title={t.cv.volunteering} />
+            <div className="space-y-5">
+              {t.volunteering.map((item) => (
+                <VolunteerEntry key={`${item.org}-${item.role}`} item={item} />
+              ))}
+            </div>
+          </section>
 
-              return (
-                <div key={label} className="grid gap-1 sm:grid-cols-[10rem_1fr] sm:gap-4">
-                  <dt className="text-base font-semibold text-stone-700 dark:text-stone-300">
-                    {label}
-                  </dt>
-                  <dd className="text-base leading-relaxed text-stone-600 dark:text-stone-400">
-                    {group.items.join(', ')}
-                  </dd>
-                </div>
-              );
-            })}
-          </dl>
-        </section>
-
-        <section className="py-4">
-          <SectionHeading id="volunteering" title={t.cv.volunteering} />
-          <div>
-            {t.volunteering.map((item) => (
-              <VolunteerEntry key={`${item.org}-${item.role}`} item={item} />
-            ))}
-          </div>
-        </section>
-
-        <section className="py-4">
-          <SectionHeading id="contact" title={t.common.contact} />
-          <ContactLinks
-            profile={profile}
-            labels={{
-              copy: t.common.copyEmail,
-              copied: t.common.copied,
-              aria: t.aria.copyEmail
-            }}
-          />
-        </section>
+          <section>
+            <SectionHeading id="contact" title={t.common.contact} />
+            <ContactLinks
+              profile={profile}
+              labels={{
+                copy: t.common.copyEmail,
+                copied: t.common.copied,
+                aria: t.aria.copyEmail
+              }}
+            />
+          </section>
+        </div>
       </div>
     </div>
   );

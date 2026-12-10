@@ -20,47 +20,49 @@ const Publications = () => {
           <p className="page-intro">{t.publicationsPage.intro}</p>
         </header>
 
-        <section className="pt-7 pb-4">
-          <SectionHeading id="theses" title={t.publicationsPage.theses} />
-          <div>
-            {theses.map((publication) => (
-              <PublicationCard
-                key={publication.title}
-                publication={publication}
-                headingLevel="h3"
-                showBadge={false}
-              />
-            ))}
-          </div>
-        </section>
+        <div className="mt-8 space-y-8">
+          <section>
+            <SectionHeading id="theses" title={t.publicationsPage.theses} />
+            <div className="space-y-5">
+              {theses.map((publication) => (
+                <PublicationCard
+                  key={publication.title}
+                  publication={publication}
+                  headingLevel="h3"
+                  showBadge={false}
+                />
+              ))}
+            </div>
+          </section>
 
-        <section className="py-4">
-          <SectionHeading id="conference" title={t.publicationsPage.conference} />
-          <div>
-            {conference.map((publication) => (
-              <PublicationCard
-                key={publication.title}
-                publication={publication}
-                headingLevel="h3"
-                showBadge={false}
-              />
-            ))}
-          </div>
-        </section>
+          <section>
+            <SectionHeading id="conference" title={t.publicationsPage.conference} />
+            <div className="space-y-5">
+              {conference.map((publication) => (
+                <PublicationCard
+                  key={publication.title}
+                  publication={publication}
+                  headingLevel="h3"
+                  showBadge={false}
+                />
+              ))}
+            </div>
+          </section>
 
-        <section className="py-4">
-          <SectionHeading id="working" title={t.publicationsPage.working} />
-          <div>
-            {working.map((publication) => (
-              <PublicationCard
-                key={publication.title}
-                publication={publication}
-                headingLevel="h3"
-                showBadge={false}
-              />
-            ))}
-          </div>
-        </section>
+          <section>
+            <SectionHeading id="working" title={t.publicationsPage.working} />
+            <div className="space-y-5">
+              {working.map((publication) => (
+                <PublicationCard
+                  key={publication.title}
+                  publication={publication}
+                  headingLevel="h3"
+                  showBadge={false}
+                />
+              ))}
+            </div>
+          </section>
+        </div>
       </div>
     </div>
   );
