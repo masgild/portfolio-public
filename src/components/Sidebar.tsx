@@ -1,5 +1,5 @@
 import { NavLink, Link } from 'react-router-dom';
-import { BookOpen, FileText, FolderOpen, Github, GraduationCap, Home, IdCard, Linkedin, Mail, Moon, Sun } from 'lucide-react';
+import { BookOpen, FileText, Github, GraduationCap, Home, IdCard, Linkedin, Mail } from 'lucide-react';
 import { useLanguage } from '@/app/LanguageContext';
 
 const profilePicUrl = `${import.meta.env.BASE_URL}profile.jpeg`;
@@ -13,8 +13,7 @@ interface SidebarProps {
 const NAVIGATION = [
   { key: 'home', to: '/', icon: Home },
   { key: 'cv', to: '/cv', icon: FileText },
-  { key: 'projects', to: '/projects', icon: FolderOpen },
-  { key: 'publications', to: '/publications', icon: BookOpen }
+  { key: 'research', to: '/research', icon: BookOpen }
 ] as const;
 
 export default function Sidebar({ theme, toggleTheme, toggleLanguage }: SidebarProps) {
@@ -33,11 +32,13 @@ export default function Sidebar({ theme, toggleTheme, toggleLanguage }: SidebarP
   return (
     <aside className="academic-sidebar" aria-label={language === 'fr' ? 'Profil et navigation' : 'Profile and navigation'}>
       <div className="sidebar-profile">
-        <Link to="/" className="sidebar-photo-link" aria-label={`${profile.name} - ${t.nav.home}`}>
-          <img src={profilePicUrl} width="200" height="230" className="sidebar-photo" alt={t.aria.profilePicture} />
-        </Link>
-        <div className="sidebar-identity">
+        <div className="sidebar-portrait">
+          <Link to="/" className="sidebar-photo-link" aria-label={`${profile.name} - ${t.nav.home}`}>
+            <img src={profilePicUrl} width="200" height="230" className="sidebar-photo" alt={t.aria.profilePicture} />
+          </Link>
           <Link to="/" className="sidebar-name">{profile.name}</Link>
+        </div>
+        <div className="sidebar-identity">
           <div className="sidebar-emails">
             <Mail size={14} strokeWidth={1.7} aria-hidden="true" />
             <div className="sidebar-email-list">
@@ -72,7 +73,7 @@ export default function Sidebar({ theme, toggleTheme, toggleLanguage }: SidebarP
       </div>
       <nav className="sidebar-nav" aria-label={t.aria.mainNavigation}>
         {NAVIGATION.map(({ key, to, icon: Icon }) => (
-          <NavLink key={to} to={to} end={to === '/'} className={({ isActive }) => `sidebar-nav-link${isActive ? ' is-active' : ''}`}>
+          <NavLink key={to} to={to} end={to === '/'} className="sidebar-nav-link">
             <Icon size={15} strokeWidth={1.7} aria-hidden="true" />
             <span>{t.nav[key]}</span>
           </NavLink>
@@ -86,7 +87,6 @@ export default function Sidebar({ theme, toggleTheme, toggleLanguage }: SidebarP
             <span lang="fr" className={language === 'fr' ? 'preference-active' : undefined}>FR</span>
           </button>
           <button type="button" onClick={toggleTheme} aria-pressed={theme === 'dark'}>
-            {theme === 'dark' ? <Sun size={14} aria-hidden="true" /> : <Moon size={14} aria-hidden="true" />}
             <span>{theme === 'dark' ? (language === 'fr' ? 'Clair' : 'Light') : (language === 'fr' ? 'Sombre' : 'Dark')}</span>
           </button>
         </div>

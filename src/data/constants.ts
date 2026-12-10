@@ -9,7 +9,16 @@ import robotLearningPdfUrl from '@/assets/tu-wien-coursework/robot-learning.pdf'
 // Only add GitHub repository links after confirming that the repository is public.
 export const PROJECTS_DATA: ProjectItem[] = [
   {
+    id: 'weight-space',
+    group: 'research',
+    statusTone: 'ongoing',
     title: 'Inside Weight Space',
+    result: {
+      value: '97.4%',
+      label: 'balanced accuracy',
+      context: 'Two-shot readout of z-scored CNN weights, Muse-Glimmer-30B, 38 held-out checkpoints. Shuffled-weight control: 63.2%.',
+      preliminary: true
+    },
     date: '2026',
     status: 'Work in progress',
     tags: [
@@ -18,16 +27,21 @@ export const PROJECTS_DATA: ProjectItem[] = [
       'Open-weight LLMs',
       'PyTorch'
     ],
-    role:
-      'Evaluated 9 frozen open-weight LLMs on RL Atari policy MLPs (predicting game identity zero-shot: 4/4 vs. 5% controls) and 200 architecture-matched Model Zoo CNNs (predicting training dataset: MNIST vs. Fashion-MNIST across 38 held-out checkpoints).',
-    interesting:
-      'Zero-shot CNN readout stays near chance (~50%), while 2-shot in-context calibration dissociates a 1D weight-scale shortcut (100% on raw weights) from a 2D spatial-filter pathway reaching 97.4% balanced classification accuracy on z-scored weights vs. 63.2% on z-scored shuffled weights (+34.2 percentage points, McNemar p = 0.00098, n = 38 on Muse-Glimmer-30B; replicated on Gemma-4-26B-A4B at 84.2% vs. 63.2%). Ongoing invariance and causal-splicing experiments (rank-Gaussianized weights, 90° filter rotations, paired neuron permutations, polarity flips, and Conv1/downstream swaps) localize which layers and symmetries drive this behavior.',
     description:
       'Investigates whether frozen open-weight LLMs can infer what a neural network was trained to do purely from its serialized weights, without executing forward passes or using tools.',
     links: []
   },
   {
+    id: 'abide',
+    group: 'research',
+    statusTone: 'ongoing',
     title: 'ABIDE I+II Cross-Cohort Geometric Benchmark',
+    result: {
+      value: '0.795',
+      label: 'unseen-site AUC',
+      context: 'Strict site-held-out evaluation, 2,015 subjects across 24 clinical sites, 46 cross-cohort duplicates removed.',
+      preliminary: true
+    },
     date: '2026',
     status: 'In preparation',
     tags: [
@@ -36,23 +50,23 @@ export const PROJECTS_DATA: ProjectItem[] = [
       'Domain adaptation',
       'Neuroimaging'
     ],
-    role:
-      'Addressed harder cross-site and unseen-site generalization across 2,015 subjects and 24 clinical sites by building an all-pairs entity deduplication pipeline (removing 46 hidden cross-cohort duplicates) and evaluating Riemannian manifolds, Laplace-Beltrami eigenmodes, dynamical features, and unsupervised domain adaptation.',
-    interesting:
-      'Achieved 0.820 multi-site AUC and 0.795 unseen-site AUC under strict site-held-out evaluation.',
     description:
       'Cross-site geometric neuroimaging benchmark extending the ESANN 2025 ASD study to 2,015 subjects and 24 clinical sites with duplicate removal and unseen-site evaluation.',
     links: []
   },
   {
+    id: 'asd',
+    group: 'research',
+    statusTone: 'published',
     title: 'Multimodal Explainable Automated Diagnosis of Autism Spectrum Disorder',
+    result: {
+      value: '1,112',
+      label: 'ABIDE I participants',
+      context: 'Resting-state fMRI + phenotypic variables, Five-fold cross-validation, First-author ESANN 2025 paper.'
+    },
     date: '2025',
     status: 'Published',
     tags: ['Multimodal ML', 'Explainability', 'fMRI', 'ASD'],
-    role:
-      'First-author research project developed at IRIT, covering data preparation, model training, multimodal fusion, evaluation, and post-hoc explainability.',
-    interesting:
-      'Combines resting-state fMRI connectivity with phenotypic variables from ABIDE I, then compares modality-specific and multimodal models and uses SHAP to inspect influential features.',
     description:
       'Research code for an ESANN 2025 paper on explainable ASD classification using multimodal neuroimaging and phenotypic data from 1,112 ABIDE I participants.',
     link: 'https://github.com/masgild/Multimodal-Explainable-Automated-Diagnosis-of-Autistic-Spectrum-Disorder',
@@ -70,13 +84,22 @@ export const PROJECTS_DATA: ProjectItem[] = [
     ]
   },
   {
+    id: 'robot',
+    group: 'academic',
+    statusTone: 'coursework',
     title: 'Multimodal Robot Action Segmentation (DiffAct + Mamba)',
+    summary: 'Segmenting 13 assembly actions from synchronized robot video and proprioception, using Mamba and a diffusion decoder.',
+    result: {
+      value: '91.1%',
+      label: 'frame-wise accuracy',
+      context: '13-class teleoperated gearbox assembly, 88.2% F1@50, TU Wien coursework.'
+    },
     date: 'Dec 2024',
     status: 'Coursework',
-    venue: 'TU Wien · Robot Learning',
+    venue: 'TU Wien, Robot Learning',
     tags: ['PyTorch', 'Mamba', 'Diffusion', 'ActionCLIP (LoRA)', 'DMP'],
     description:
-      'Multimodal temporal action segmentation framework for 13-class teleoperated robotic gearbox assembly from synchronized multi-view video and proprioceptive streams. Combines LoRA-adapted ActionCLIP visual features, Mamba state-space proprioceptive encoding, gripper-state discretization, and a dual-head conditional denoising diffusion decoder (DiffAct) for decoupled action and object prediction, reaching 91.1% frame-wise accuracy and 88.2% F1@50 alongside Dynamical Movement Primitive (DMP) trajectory imitation.',
+      'Multimodal robotic gearbox assembly segmentation using ActionCLIP, Mamba, and dual-head DiffAct diffusion (91.1% accuracy, 88.2% F1@50) with DMP imitation.',
     links: [
       {
         label: 'PDF',
@@ -86,14 +109,15 @@ export const PROJECTS_DATA: ProjectItem[] = [
     ]
   },
   {
+    id: 'waveform',
+    group: 'academic',
+    statusTone: 'coursework',
     title: 'Waveform Dataset Experiments',
     date: '2024',
     status: 'Coursework',
     tags: ['Classical ML', 'kNN', 'Model analysis', 'scikit-learn'],
     role:
       'Designed a sequence of introductory machine-learning experiments around the Waveform dataset, with k-nearest neighbours as the main object of study.',
-    interesting:
-      'The project is less about chasing a benchmark score and more about exposing where kNN struggles, then testing practical strategies for improving its behaviour.',
     description:
       'A classical-ML study of the Waveform dataset focused on understanding kNN, its limitations, and how modelling choices affect performance.',
     link: 'https://github.com/masgild/Waveforms-Dataset',
@@ -106,7 +130,15 @@ export const PROJECTS_DATA: ProjectItem[] = [
     ]
   },
   {
+    id: 'health-news',
+    group: 'academic',
+    statusTone: 'coursework',
     title: 'Health News in Twitter',
+    result: {
+      value: '≈58,000',
+      label: 'health-news tweets',
+      context: 'Topic extraction with LDA, Jaccard and coherence comparisons, Association-rule mining in R.'
+    },
     date: '2024',
     status: 'Coursework',
     tags: ['Data mining', 'R', 'Topic modelling', 'Text mining'],
@@ -130,6 +162,12 @@ export const PROJECTS_DATA: ProjectItem[] = [
 export const PROJECTS_DATA_FR: ProjectItem[] = [
   {
     ...PROJECTS_DATA[0],
+    result: {
+      value: '97,4 %',
+      label: 'précision équilibrée',
+      context: 'Lecture 2-shot de poids CNN normalisés (z-score), Muse-Glimmer-30B, 38 checkpoints tenus à part. Contrôle avec poids mélangés : 63,2 %.',
+      preliminary: true
+    },
     status: 'En cours',
     tags: [
       'Analyse des poids',
@@ -146,6 +184,12 @@ export const PROJECTS_DATA_FR: ProjectItem[] = [
   },
   {
     ...PROJECTS_DATA[1],
+    result: {
+      value: '0,795',
+      label: 'AUC sur site inédit',
+      context: 'Évaluation stricte par site exclu, 2 015 sujets sur 24 sites cliniques, 46 doublons inter-cohortes retirés.',
+      preliminary: true
+    },
     status: 'En préparation',
     tags: [
       'Variétés riemanniennes',
@@ -162,6 +206,11 @@ export const PROJECTS_DATA_FR: ProjectItem[] = [
   },
   {
     ...PROJECTS_DATA[2],
+    result: {
+      value: '1 112',
+      label: 'participants ABIDE I',
+      context: 'IRMf au repos + variables phénotypiques, Validation croisée à cinq plis, Article ESANN 2025 en première autrice.'
+    },
     status: 'Publié',
     tags: ['ML multimodal', 'Explicabilité', 'IRMf', 'TSA'],
     role:
@@ -185,6 +234,12 @@ export const PROJECTS_DATA_FR: ProjectItem[] = [
   },
   {
     ...PROJECTS_DATA[3],
+    summary: 'Segmentation de 13 actions d’assemblage à partir de vidéo et de proprioception synchronisées, avec Mamba et un décodeur de diffusion.',
+    result: {
+      value: '91,1 %',
+      label: 'précision image par image',
+      context: 'Assemblage téléopéré de boîte de vitesses en 13 classes, 88,2 % F1@50, Projet académique à la TU Wien.'
+    },
     date: 'déc. 2024',
     status: 'Projet académique',
     description:
@@ -203,6 +258,11 @@ export const PROJECTS_DATA_FR: ProjectItem[] = [
   },
   {
     ...PROJECTS_DATA[5],
+    result: {
+      value: '≈58 000',
+      label: 'tweets de presse santé',
+      context: 'Extraction de sujets par LDA, Comparaisons Jaccard et cohérence, Règles d’association en R.'
+    },
     status: 'Projet académique',
     tags: ['Fouille de données', 'R', 'Modélisation thématique', 'Fouille de texte'],
     role:
@@ -222,9 +282,7 @@ export const EXPERIENCE_DATA: ExperienceItem[] = [
     orgUrl: 'https://www.lirmm.fr/',
     location: 'Montpellier, France',
     bullets: [
-      'Built a Born-scattering Magnetic Polarizability Tensor inverse model in PyTorch using differentiable physics-informed electromagnetic forward models (real sensor geometry, 3D CAD implant meshes, two-body scattering, online drift correction), with analytical derivations verified symbolically in SymPy and checked in Lean 4.',
-      'Cut sensor prediction error by >20× on 53.8k held-out robot-collected poses, outperforming black-box neural networks and Gaussian Processes with zero neural layers.',
-      'Solved the underdetermined 12-DOF two-implant inverse problem (femur and tibia pose from 8 electromagnetic sensors) by pairing Transformers and hybrid Mamba-2 with short-window differentiable physics optimization, resolving single-frame ambiguity and reducing 3D tracking error by 77% to 0.55 mm in translation and 1.1° to 1.4° in orientation in real time.'
+      'Built a PyTorch differentiable Born-scattering MPT model (verified in SymPy and Lean 4) that cut sensor error >20× across 53.8k poses, pairing it with Transformers/Mamba-2 and short-window physics optimization to solve real-time 12-DOF two-implant tracking at 0.55 mm and 1.1°–1.4° error (-77%).'
     ],
     stack: [
       'Python',
@@ -244,9 +302,7 @@ export const EXPERIENCE_DATA: ExperienceItem[] = [
     orgUrl: 'https://www.snappet.org/',
     location: 'Utrecht, Netherlands',
     bullets: [
-      'Developed Mamba-based Knowledge Tracing models to predict student performance from proprietary mathematics learning data with 500M+ student answers across two countries.',
-      'Benchmarked architectures under CPU-only constraints across sequence length, model depth, hidden size, state size, learning rate, and convolution kernel settings.',
-      'Identified the strongest tested model with 0.714 validation AUC, 0.680 test AUC, and 12.3 minute runtime.'
+      'Developed and benchmarked Mamba-based Knowledge Tracing models under CPU-only constraints on 500M+ proprietary student math records across two countries, tuning sequence and architectural hyperparameters to achieve 0.714 validation AUC (0.680 test).'
     ],
     stack: [
       'Python',
@@ -267,15 +323,8 @@ export const EXPERIENCE_DATA: ExperienceItem[] = [
     orgUrl: 'https://www.irit.fr/',
     location: 'Toulouse, France',
     bullets: [
-      'Built a multimodal deep learning framework for ASD classification on ABIDE I, integrating 505 total features from resting-state fMRI connectivity and phenotypic variables across 1,112 subjects.',
-      'Evaluated modality-specific and multimodal models under 5-fold cross-validation and used SHAP to surface influential phenotypic and brain-connectivity features.',
-      'Published the work at ESANN 2025 with Dr. Moncef Garouani and Dr. Julien Aligon.'
+      'Built an explainable multimodal deep learning framework for ASD classification on ABIDE I (1,112 subjects, 505 rs-fMRI and phenotypic features) using 5-fold cross-validation and SHAP, published at ESANN 2025 with Dr. Moncef Garouani and Dr. Julien Aligon.'
     ],
-    link: {
-      label: 'Read paper',
-      url: 'https://www.esann.org/sites/default/files/proceedings/2025/ES2025-72.pdf',
-      external: true
-    },
     stack: [
       'Python',
       'Pandas',
@@ -295,19 +344,17 @@ export const EXPERIENCE_DATA: ExperienceItem[] = [
     orgUrl: 'https://leyton.com/us/',
     location: 'United States, Remote',
     bullets: [
-      'Led interviews and assessments with clients to analyze and define R&D needs in software engineering and artificial intelligence.',
-      'Drafted 60+ structured R&D proposals and technical dossiers, reducing internal revision cycles and improving delivery speed.'
+      'Led client assessments to define software engineering and AI R&D needs, drafting 60+ structured technical proposals and dossiers that accelerated delivery and cut revision cycles.'
     ]
   },
   {
-    title: 'Innovation Software Engineering Intern',
+    title: 'Innovation Intern in Software Engineering',
     date: 'Jun 2021 - Aug 2021',
     org: 'Orange',
     orgUrl: 'https://www.orange.com/',
     location: 'Rabat, Morocco',
     bullets: [
-      'Built a smart-city platform prototype combining IoT-based air-quality monitoring with AI-assisted camera detection concepts.',
-      'Developed authentication, dashboard, pollution map, sensor-data visualization, contact form, and ID-based facial recognition search modules.'
+      'Built a smart-city platform prototype combining IoT air-quality visualization, interactive pollution mapping, and AI facial-recognition search modules.'
     ],
     stack: ['Python', 'OpenCV', 'React', 'JavaScript', 'Firebase']
   }
@@ -316,19 +363,23 @@ export const EXPERIENCE_DATA: ExperienceItem[] = [
 export const EDUCATION_DATA: EducationItem[] = [
   {
     school: 'Université Jean Monnet',
+    schoolUrl: 'https://www.univ-st-etienne.fr/',
+    location: 'Saint-Étienne, France',
     date: 'Jul 2023 - Sep 2025',
     program: 'M.Sc. in Machine Learning and Data Mining',
     details:
-      'Saint-Étienne, France. English-taught M.Sc. (top 5% admission, officially conferred Sep 2025; 16.00/20 on the IRIT research internship), M2 coursework via TU Wien Erasmus+ (1.53 GPA, 31.0 ECTS), and M2 thesis at Snappet (Feb - Aug 2025).',
+      'English-taught M.Sc. (top 5% admission, officially conferred Sep 2025; 16.00/20 on the IRIT research internship), M2 coursework via TU Wien Erasmus+ (1.53 GPA, 31.0 ECTS), and M2 thesis at Snappet (Feb - Aug 2025).',
     courses:
       'Optimization, Introduction to Artificial Intelligence, Intro Machine Learning, Advanced Algorithmics and Programming, Research Methodology, Data Analysis, Data Mining and Knowledge Discovery, Deep Learning I, Computer Vision.'
   },
   {
     school: 'Technische Universität Wien (TU Wien)',
+    schoolUrl: 'https://www.tuwien.at/',
+    location: 'Vienna, Austria',
     date: 'Sep 2024 - Jan 2025',
     program: 'Erasmus+ Exchange (Second-year Master’s, M2), Data Science',
     details:
-      'Vienna, Austria. 1.53 ECTS-weighted GPA on the Austrian 1-5 scale (1 = Excellent; 31.0 ECTS across 8 exams; grade 1 in 6 of 8 courses).',
+      '1.53 ECTS-weighted GPA on the Austrian 1-5 scale (1 = Excellent; 31.0 ECTS across 8 exams; grade 1 in 6 of 8 courses).',
     courses:
       'Deep Learning for Natural Language Processing, Robot Learning, Generative AI, AI/ML in the Era of Climate Change, Visual Data Science, Machine Learning for Visual Computing, Digital Humanism, Sustainability in Computer Science.',
     awards: [
@@ -338,10 +389,10 @@ export const EDUCATION_DATA: EducationItem[] = [
   },
   {
     school: 'Al Akhawayn University (AUI)',
+    schoolUrl: 'https://aui.ma/',
+    location: 'Ifrane, Morocco',
     date: 'Sep 2016 - Aug 2021',
     program: 'Bachelor of Science (B.Sc.) in Computer Science',
-    details:
-      'Ifrane, Morocco. Final-year term GPAs: 3.22, 3.67, 4.00.',
     accreditation: 'ABET, NEASC',
     note: 'Minor in Psychology; English-medium instruction.',
     courses:
@@ -478,11 +529,6 @@ export const LOCALIZED_CONTENT = {
           'Évaluation de modèles unimodaux et multimodaux en validation croisée 5-fold et utilisation de SHAP pour identifier les variables phénotypiques et connexions cérébrales influentes.',
           'Publication des travaux à ESANN 2025 avec Dr. Moncef Garouani et Dr. Julien Aligon.'
         ],
-        link: {
-          label: 'Lire l’article',
-          url: 'https://www.esann.org/sites/default/files/proceedings/2025/ES2025-72.pdf',
-          external: true
-        },
         stack: [
           'Python',
           'Pandas',
@@ -522,19 +568,23 @@ export const LOCALIZED_CONTENT = {
     education: [
       {
         school: 'Université Jean Monnet',
+        schoolUrl: 'https://www.univ-st-etienne.fr/',
+        location: 'Saint-Étienne, France',
         date: 'juil. 2023 - sept. 2025',
         program: 'Master (M.Sc.) en Machine Learning and Data Mining',
         details:
-          'Saint-Étienne, France. Master enseigné en anglais (admise dans le top 5 %, diplôme décerné en sept. 2025 ; 16,00/20 au stage de recherche à l’IRIT), M2 en échange Erasmus+ à la TU Wien (GPA 1,53, 31,0 ECTS) et mémoire de M2 chez Snappet (févr. - août 2025).',
+          'Master enseigné en anglais (admise dans le top 5 %, diplôme décerné en sept. 2025 ; 16,00/20 au stage de recherche à l’IRIT), M2 en échange Erasmus+ à la TU Wien (GPA 1,53, 31,0 ECTS) et mémoire de M2 chez Snappet (févr. - août 2025).',
         courses:
           'Optimisation, introduction à l’intelligence artificielle, introduction au Machine Learning, algorithmique avancée et programmation, méthodologie de recherche, analyse de données, Data Mining and Knowledge Discovery, Deep Learning I, vision par ordinateur.'
       },
       {
         school: 'Technische Universität Wien (TU Wien)',
+        schoolUrl: 'https://www.tuwien.at/',
+        location: 'Vienne, Autriche',
         date: 'sept. 2024 - janv. 2025',
         program: 'Échange Erasmus+ (Master 2), Data Science',
         details:
-          'Vienne, Autriche. GPA pondéré ECTS de 1,53 sur l’échelle autrichienne 1-5 (1 = Excellent ; 31,0 ECTS sur 8 examens ; note de 1 dans 6 cours sur 8).',
+          'GPA pondéré ECTS de 1,53 sur l’échelle autrichienne 1-5 (1 = Excellent ; 31,0 ECTS sur 8 examens ; note de 1 dans 6 cours sur 8).',
         courses:
           'Deep Learning for Natural Language Processing, Robot Learning, Generative AI, AI/ML à l’ère du changement climatique, Visual Data Science, Machine Learning for Visual Computing, humanisme numérique, durabilité en informatique.',
         awards: [
@@ -544,10 +594,12 @@ export const LOCALIZED_CONTENT = {
       },
       {
         school: 'Al Akhawayn University (AUI)',
+        schoolUrl: 'https://aui.ma/',
+        location: 'Ifrane, Maroc',
         date: 'sept. 2016 - août 2021',
         program: 'Bachelor of Science (B.Sc.) in Computer Science',
         details:
-          'Ifrane, Maroc. GPA des trois derniers semestres : 3,22, 3,67, 4,00.',
+          'GPA des trois derniers semestres : 3,22, 3,67, 4,00.',
         accreditation: 'ABET, NEASC',
         note: 'Mineure en psychologie ; enseignement en anglais.',
         courses:

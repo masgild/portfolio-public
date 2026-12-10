@@ -1,12 +1,11 @@
 import { useEffect, useState } from 'react';
-import { BrowserRouter as Router, Route, Routes, useLocation } from 'react-router-dom';
+import { BrowserRouter as Router, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import Sidebar from '@/components/Sidebar';
 import { LanguageProvider } from './LanguageContext';
 import { dictionary, Language } from '@/data/i18n';
 import Home from '@/pages/Home';
-import Publications from '@/pages/Publications';
+import Research from '@/pages/Research';
 import CV from '@/pages/CV';
-import Projects from '@/pages/Projects';
 import NotFound from '@/pages/NotFound';
 
 type Theme = 'light' | 'dark';
@@ -84,14 +83,15 @@ function AppContent() {
           <header className="print-profile">
             <p className="print-profile-name">{t.profile.name}</p>
             <p>{t.profile.title}</p>
-            <p>{t.profile.emails.join(' · ')} · {t.profile.location}</p>
+            <p>{t.profile.emails.join(', ')}, {t.profile.location}</p>
           </header>
           <RouteScroll />
           <Routes>
             <Route path="/" element={<Home />} />
-            <Route path="/publications" element={<Publications />} />
+            <Route path="/research" element={<Research />} />
+            <Route path="/publications" element={<Navigate to="/research" replace />} />
             <Route path="/cv" element={<CV />} />
-            <Route path="/projects" element={<Projects />} />
+            <Route path="/projects" element={<Navigate to="/research" replace />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </main>

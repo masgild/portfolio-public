@@ -1,0 +1,80 @@
+.cv-bullets {
+  list-style: square outside;
+  padding-inline-start: 1.25rem;
+  margin-block-start: 0.625rem;
+}
+
+.cv-bullets > li + li {
+  margin-block-start: 0.25rem;
+}
+
+.cv-bullets > li::marker {
+  color: var(--color-stone-400);
+}
+
+@media screen {
+  .cv-page {
+    container-type: inline-size;
+    max-width: 610px;
+    line-height: 1.5;
+  }
+
+  .cv-page .page-header {
+    padding: 0;
+    border: 0;
+    text-align: center;
+  }
+
+  .cv-page .page-header::after {
+    content: '';
+    display: block;
+    width: 30%;
+    margin: 10px auto 30px;
+    border-bottom: 1px solid #e6e8ea;
+  }
+
+  .dark .cv-page .page-header::after {
+    border-color: #343a41;
+  }
+
+  .cv-sections > section > header {
+    border: 0;
+    padding-bottom: 0;
+    margin-bottom: 20px;
+    scroll-margin-top: 6rem;
+  }
+
+  .cv-sections h2 {
+    font-size: 26px;
+    line-height: 1.3;
+    letter-spacing: normal;
+  }
+
+  .cv-sections > section > :not(header) {
+    margin-inline-start: 40px;
+  }
+
+  .cv-sections :is(p, li, dd) {
+    line-height: 1.5;
+  }
+
+  .cv-sections article:has(h4) :is(h4, p) {
+    display: inline;
+  }
+
+  .cv-sections article h4 {
+    margin-inline-end: 0.3em;
+  }
+
+  @container (max-width: 520px) {
+    .cv-page .cv-entry-heading {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 2px;
+    }
+
+    .cv-page .cv-entry-date {
+      text-align: start;
+      white-space: normal;
+    }
+  }
+}

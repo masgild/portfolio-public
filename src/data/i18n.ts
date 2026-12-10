@@ -5,11 +5,13 @@ import {
   VolunteerItem
 } from './types';
 import thesisPdfUrl from '@/assets/master-thesis/thesis.pdf';
+import type { ResearchType } from './research';
 
 export type Language = 'en' | 'fr';
 
 type Dictionary = {
-  nav: Record<'home' | 'publications' | 'cv' | 'projects', string>;
+  nav: Record<'home' | 'research' | 'cv', string>;
+  research: { title: string; legend: string; types: Record<ResearchType, string> };
   aria: {
     mainNavigation: string;
     languageToggle: string;
@@ -36,21 +38,11 @@ type Dictionary = {
     experience: string;
     education: string;
     publications: string;
+    publicationDetails: string;
     peerReviewed: string;
     worksInProgress: string;
     skills: string;
     volunteering: string;
-  };
-  publicationsPage: {
-    title: string;
-    intro: string;
-    working: string;
-    conference: string;
-    theses: string;
-  };
-  projects: {
-    title: string;
-    intro: string;
   };
   profile: SiteProfile;
   publications: PublicationItem[];
@@ -127,11 +119,20 @@ const frLinks: LinkItem[] = [
 
 export const dictionary: Record<Language, Dictionary> = {
   en: {
+    research: {
+      title: 'Research & publications',
+      legend: 'Type of work',
+      types: {
+        conference: 'Conference paper',
+        wip: 'Work in progress',
+        thesis: 'Master’s thesis',
+        coursework: 'Academic project'
+      }
+    },
     nav: {
       home: 'Home',
-      publications: 'Publications',
-      cv: 'CV',
-      projects: 'Projects'
+      research: 'Research',
+      cv: 'CV'
     },
     aria: {
       mainNavigation: 'Main navigation',
@@ -165,25 +166,15 @@ export const dictionary: Record<Language, Dictionary> = {
       experience: 'Experience',
       education: 'Education',
       publications: 'Publications & Manuscripts',
+      publicationDetails: 'View abstracts, papers & BibTeX',
       peerReviewed: 'Peer-Reviewed Publications',
       worksInProgress: 'Works in Progress & Theses',
       skills: 'Technical Skills',
       volunteering: 'Talks & Community'
     },
-    publicationsPage: {
-      title: 'Publications',
-      intro: 'Peer-reviewed research, manuscripts in preparation, and graduate thesis.',
-      working: 'Working & Under Preparation',
-      conference: 'Conference Papers',
-      theses: 'Master’s Thesis'
-    },
-    projects: {
-      title: 'Projects',
-      intro: 'Research, works in progress, and machine learning projects.'
-    },
     profile: {
       name: 'Meryem Ben Yahia',
-      title: 'Machine Learning Research Engineer · Physics-Informed & Empirical Deep Learning',
+      title: 'Machine Learning Research Engineer, Physics-Informed & Empirical Deep Learning',
       location: 'Montpellier, France',
       email,
       emails: [email, cnrsEmail],
@@ -197,39 +188,41 @@ export const dictionary: Record<Language, Dictionary> = {
         year: '2026',
         authors: 'Meryem Ben Yahia',
         summary:
-          'Differentiable physics-informed Born-scattering Magnetic Polarizability Tensor forward model verified symbolically in SymPy and checked in Lean 4, cutting sensor prediction error by >20× on 53.8k held-out poses with zero neural layers, paired with Transformers, hybrid Mamba-2, and short-window physics optimization to reduce 12-DOF two-implant tracking error by 77% to 0.55 mm and 1.1° to 1.4° in real time.',
+          'Combines differentiable electromagnetic modeling based on Born scattering with sequence models and physics-based optimization to track knee implants in real time.',
         category: 'wip',
         links: []
       },
       {
+        projectId: 'abide',
         title: 'ABIDE I+II Cross-Cohort Geometric Benchmark',
         venue: 'Manuscript in preparation (ESANN 2025 follow-up)',
         year: '2026',
         authors: 'Meryem Ben Yahia',
         summary:
-          'Addressed harder cross-site and unseen-site generalization beyond single-cohort ABIDE I splits by scaling to 2,015 subjects and 24 clinical sites, removing 46 hidden cross-cohort duplicates via all-pairs entity deduplication, and combining Riemannian manifolds, Laplace-Beltrami eigenmodes, dynamical features, and unsupervised domain adaptation (0.820 multi-site AUC, 0.795 unseen-site AUC).',
+          'Extends the ESANN 2025 ASD study to examine how neuroimaging models generalize across ABIDE I and II cohorts and to unseen clinical sites.',
         category: 'wip',
         links: []
       },
       {
+        projectId: 'weight-space',
         title: 'Inside Weight Space',
         venue: 'Working paper',
         year: '2026',
         authors: 'Meryem Ben Yahia',
         summary:
-          'Evaluated 9 frozen open-weight LLMs on inferring a neural network’s training task directly from static serialized weights without execution: top models identify RL Atari games zero-shot (4/4 vs. 5% controls), and on 200 architecture-matched Model Zoo CNNs (predicting training dataset: MNIST vs. Fashion-MNIST), 2-shot in-context calibration separates a 1D scale shortcut (100% on raw weights) from a 2D spatial-filter pathway reaching 97.4% balanced classification accuracy on z-scored weights vs. 63.2% on z-scored shuffled weights (+34.2 percentage points, McNemar p = 0.00098, n = 38 on Muse-Glimmer-30B; replicated on Gemma-4-26B-A4B at 84.2% vs. 63.2%). Ongoing invariance and causal-splicing experiments (rank-Gaussianized weights, 90° filter rotations, paired neuron permutations, polarity flips, and Conv1/downstream swaps) localize which layers and symmetries drive this behavior.',
+          'Investigates whether frozen open-weight language models can infer a neural network’s training task from its serialized weights without executing it.',
         category: 'wip',
         links: []
       },
       {
+        projectId: 'asd',
         title:
           'Multimodal Explainable Automated Diagnosis of Autistic Spectrum Disorder',
         venue:
           'Proceedings of the 33rd European Symposium on Artificial Neural Networks, Computational Intelligence and Machine Learning (ESANN), pp. 329-334',
         year: '2025',
         authors: 'Meryem Ben Yahia, Moncef Garouani, Julien Aligon',
-        summary:
-          'A multimodal framework combining phenotypic variables and resting-state fMRI connectivity features across 1,112 ABIDE I subjects with 5-fold cross-validation and SHAP-based explainability.',
+        summary: '',
         category: 'peer-reviewed',
         bibtex: esannBibtex,
         links: [
@@ -252,7 +245,7 @@ export const dictionary: Record<Language, Dictionary> = {
         year: '2025',
         authors: 'Meryem Ben Yahia',
         summary:
-          'Evaluated Mamba sequence models under compute-constrained CPU ablations on sequences sampled from 500M+ student answers across two countries, varying sequence length, depth, state size, learning rate, and kernel size.',
+          'Examines Mamba sequence models for knowledge tracing: predicting student performance from past mathematics answers.',
         category: 'thesis',
         badge: 'M.Sc. Thesis',
         bibtex: thesisBibtex,
@@ -275,48 +268,52 @@ export const dictionary: Record<Language, Dictionary> = {
     volunteering: [
       {
         org: 'Équipe Mobile d’Urgences Sociales de Montpellier',
+        orgUrl: 'https://emus34.fr/',
         role: 'Volunteer Member',
-        date: 'Dec 2025 - Present, Montpellier',
+        date: 'Dec 2025 - Present',
+        location: 'Montpellier, France',
         description:
-          'Volunteering to meet primary needs of homeless people through social watch services in the Montpellier area.',
-        link: {
-          label: 'Organization',
-          url: 'https://emus34.fr/',
-          external: true
-        }
+          'Volunteering to meet primary needs of homeless people through social watch services in the Montpellier area.'
       },
       {
         org: 'Google Developer Student Clubs',
         role: 'Founding Member and Co-organizer',
-        date: 'Oct 2024 - Mar 2025, Vienna',
+        date: 'Oct 2024 - Mar 2025',
+        location: 'Vienna, Austria',
         description:
           'Co-organized English AI workshops and technical events at TU Wien for 100+ university participants.',
         highlight: {
           type: 'Speaker',
           content:
-            'Shared computational principles for language processing in humans and deep language models.',
-          link: {
-            label: 'Event',
-            url: 'https://gdg.community.dev/events/details/google-gdg-on-campus-vienna-university-of-technology-presents-neuroai-bridging-neuroscience-and-ai/',
-            external: true
-          }
+            'Shared computational principles for language processing in humans and deep language models.'
         }
       },
       {
         org: 'Atlas Center, Al Akhawayn University',
+        orgUrl: 'https://aui.ma/',
         role: 'Team Lead',
-        date: 'Jun 2021 - Feb 2022, Online',
+        date: 'Jun 2021 - Feb 2022',
+        location: 'Online',
         description:
           'Mentored two students on a workshop management application built with PowerApps.'
       }
     ]
   },
   fr: {
+    research: {
+      title: 'Recherche et publications',
+      legend: 'Type de travail',
+      types: {
+        conference: 'Article de conférence',
+        wip: 'Travaux en cours',
+        thesis: 'Mémoire de master',
+        coursework: 'Projet académique'
+      }
+    },
     nav: {
       home: 'Accueil',
-      publications: 'Publications',
-      cv: 'CV',
-      projects: 'Projets'
+      research: 'Recherche',
+      cv: 'CV'
     },
     aria: {
       mainNavigation: 'Navigation principale',
@@ -350,25 +347,15 @@ export const dictionary: Record<Language, Dictionary> = {
       experience: 'Expérience',
       education: 'Formation',
       publications: 'Publications et manuscrits',
+      publicationDetails: 'Consulter les résumés, articles et références BibTeX',
       peerReviewed: 'Publications avec comité de lecture',
       worksInProgress: 'Travaux en cours et mémoire',
       skills: 'Compétences',
       volunteering: 'Interventions et engagements'
     },
-    publicationsPage: {
-      title: 'Publications',
-      intro: 'Articles avec comité de lecture, manuscrits en préparation et mémoire de master.',
-      working: 'Travaux en cours et manuscrits en préparation',
-      conference: 'Articles de conférence',
-      theses: 'Mémoire de master'
-    },
-    projects: {
-      title: 'Projets',
-      intro: 'Recherche, travaux en cours et projets de machine learning.'
-    },
     profile: {
       name: 'Meryem Ben Yahia',
-      title: 'Ingénieure de recherche Machine Learning · Physique différentiable & Deep Learning empirique',
+      title: 'Ingénieure de recherche Machine Learning, Physique différentiable & Deep Learning empirique',
       location: 'Montpellier, France',
       email,
       emails: [email, cnrsEmail],
@@ -382,31 +369,34 @@ export const dictionary: Record<Language, Dictionary> = {
         year: '2026',
         authors: 'Meryem Ben Yahia',
         summary:
-          'Modèle direct différentiable du tenseur de polarisabilité magnétique par diffusion de Born informé par la physique, vérifié symboliquement dans SymPy et contrôlé en Lean 4, réduisant l’erreur de prédiction des capteurs de >20× sur 53,8k poses hors entraînement avec zéro couche neuronale, et couplé à Transformers, Mamba-2 hybride et optimisation physique sur fenêtre courte pour réduire l’erreur de suivi 3D à 12 DDL de deux implants de 77 % à 0,55 mm et 1,1° à 1,4° en temps réel.',
+          'Associe une modélisation électromagnétique différentiable fondée sur la diffusion de Born à des modèles séquentiels et à une optimisation physique pour suivre des implants du genou en temps réel. L’approche exploite de courtes fenêtres temporelles pour lever l’ambiguïté de pose d’une mesure isolée.',
         category: 'wip',
         links: []
       },
       {
+        projectId: 'abide',
         title: 'ABIDE I+II Cross-Cohort Geometric Benchmark',
         venue: 'Manuscrit en préparation (suite ESANN 2025)',
         year: '2026',
         authors: 'Meryem Ben Yahia',
         summary:
-          'Travail ciblant la généralisation inter-sites et sur sites inédits au-delà d’ABIDE I seul, étendu à 2 015 sujets et 24 sites cliniques après suppression de 46 doublons cachés inter-cohortes par déduplication par paires, en combinant variétés riemanniennes, modes propres de Laplace-Beltrami, caractéristiques dynamiques et adaptation de domaine non supervisée (0,820 AUC multi-sites, 0,795 AUC sur site inédit).',
+          'Prolonge l’étude ESANN 2025 sur les TSA pour examiner la généralisation des modèles de neuroimagerie entre les cohortes ABIDE I et II et vers des sites cliniques inédits. Le benchmark évalue des représentations géométriques et l’adaptation de domaine, avec déduplication inter-cohortes et séparation stricte des sites d’entraînement et de test.',
         category: 'wip',
         links: []
       },
       {
+        projectId: 'weight-space',
         title: 'Inside Weight Space',
         venue: 'Document de travail',
         year: '2026',
         authors: 'Meryem Ben Yahia',
         summary:
-          'Évaluation de 9 LLM à poids ouverts figés pour inférer la tâche d’entraînement d’un réseau de neurones à partir de ses poids sérialisés sans exécution : les meilleurs modèles identifient les jeux RL Atari en zero-shot (4/4 contre 5 % sur les contrôles), et sur 200 CNN Model Zoo à architecture appariée (prédiction du jeu de données : MNIST vs Fashion-MNIST), une calibration in-context 2-shot dissocie un raccourci d’échelle 1D (100 % sur poids bruts) d’une voie spatiale 2D atteignant 97,4 % de précision équilibrée sur poids normalisés (z-score) contre 63,2 % sur poids normalisés mélangés (+34,2 points, test de McNemar p = 0,00098, n = 38 sur Muse-Glimmer-30B ; répliqué sur Gemma-4-26B-A4B à 84,2 % contre 63,2 %). Des expériences d’invariance et d’épissage causal en cours (poids gaussianisés par rang, rotations à 90°, permutations appariées, inversions de polarité et échanges Conv1/couches aval) localisent les couches et symétries responsables.',
+          'Étudie si des modèles de langage à poids ouverts figés peuvent inférer la tâche d’entraînement d’un réseau de neurones à partir de ses poids sérialisés, sans l’exécuter. Les résultats préliminaires distinguent les raccourcis liés à l’échelle des poids d’une sensibilité à la structure spatiale des filtres ; les expériences en cours examinent les couches et les symétries de paramètres impliquées.',
         category: 'wip',
         links: []
       },
       {
+        projectId: 'asd',
         title:
           'Multimodal Explainable Automated Diagnosis of Autistic Spectrum Disorder',
         venue:
@@ -437,7 +427,7 @@ export const dictionary: Record<Language, Dictionary> = {
         year: '2025',
         authors: 'Meryem Ben Yahia',
         summary:
-          'Évaluation de modèles séquentiels Mamba via des études d’ablation sous contraintes CPU sur des séquences échantillonnées parmi plus de 500 millions de réponses d’élèves dans deux pays, en variant longueur, profondeur, taille d’état, taux d’apprentissage et taille de noyau.',
+          'Étudie les modèles séquentiels Mamba pour le suivi des connaissances : prédire les performances des élèves à partir de leurs réponses antérieures en mathématiques. Le mémoire examine le compromis entre qualité prédictive et coût de calcul dans les applications éducatives.',
         category: 'thesis',
         badge: 'Mémoire de M.Sc.',
         bibtex: thesisBibtex,
@@ -460,37 +450,32 @@ export const dictionary: Record<Language, Dictionary> = {
     volunteering: [
       {
         org: 'Équipe Mobile d’Urgences Sociales de Montpellier',
+        orgUrl: 'https://emus34.fr/',
         role: 'Membre bénévole',
-        date: 'déc. 2025 - aujourd’hui, Montpellier',
+        date: 'déc. 2025 - aujourd’hui',
+        location: 'Montpellier, France',
         description:
-          'Bénévolat auprès de personnes sans-abri pour répondre à des besoins primaires via des services de veille sociale dans la région de Montpellier.',
-        link: {
-          label: 'Organisation',
-          url: 'https://emus34.fr/',
-          external: true
-        }
+          'Bénévolat auprès de personnes sans-abri pour répondre à des besoins primaires via des services de veille sociale dans la région de Montpellier.'
       },
       {
         org: 'Google Developer Student Clubs',
         role: 'Membre fondatrice et co-organisatrice',
-        date: 'oct. 2024 - mars 2025, Vienne',
+        date: 'oct. 2024 - mars 2025',
+        location: 'Vienne, Autriche',
         description:
           'Co-organisation d’ateliers d’IA en anglais et d’événements techniques à la TU Wien pour plus de 100 participants universitaires.',
         highlight: {
           type: 'Intervenante',
           content:
-            'Présentation de principes computationnels du traitement du langage chez l’humain et dans les grands modèles de langage.',
-          link: {
-            label: 'Événement',
-            url: 'https://gdg.community.dev/events/details/google-gdg-on-campus-vienna-university-of-technology-presents-neuroai-bridging-neuroscience-and-ai/',
-            external: true
-          }
+            'Présentation de principes computationnels du traitement du langage chez l’humain et dans les grands modèles de langage.'
         }
       },
       {
         org: 'Atlas Center, Al Akhawayn University',
+        orgUrl: 'https://aui.ma/',
         role: 'Responsable d’équipe',
-        date: 'juin 2021 - févr. 2022, en ligne',
+        date: 'juin 2021 - févr. 2022',
+        location: 'En ligne',
         description:
           'Encadrement de deux étudiantes sur une application de gestion d’ateliers construite avec PowerApps.'
       }

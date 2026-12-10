@@ -14,8 +14,18 @@ export interface SiteProfile {
 }
 
 export interface ProjectItem {
+  id: 'weight-space' | 'abide' | 'asd' | 'robot' | 'waveform' | 'health-news';
+  group: 'research' | 'academic';
+  statusTone: 'ongoing' | 'published' | 'coursework';
   title: string;
   description: string;
+  summary?: string;
+  result?: {
+    value: string;
+    label: string;
+    context: string;
+    preliminary?: boolean;
+  };
   date: string;
   status: string;
   venue?: string;
@@ -39,9 +49,11 @@ export interface ExperienceItem {
 
 export interface EducationItem {
   school: string;
+  schoolUrl: string;
+  location: string;
   date?: string;
   program: string;
-  details: string;
+  details?: string;
   courses?: string;
   note?: string;
   awards?: string[];
@@ -54,6 +66,7 @@ export interface SkillGroup {
 }
 
 export interface PublicationItem {
+  projectId?: ProjectItem['id'];
   title: string;
   venue: string;
   year: string;
@@ -67,10 +80,11 @@ export interface PublicationItem {
 
 export interface VolunteerItem {
   org: string;
+  orgUrl?: string;
+  location: string;
   role: string;
   date: string;
   description: string;
-  link?: LinkItem;
   highlight?: {
     type: string;
     content: string;

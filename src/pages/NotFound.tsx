@@ -19,7 +19,7 @@ const NotFound = () => {
       </p>
       <Link
         to="/"
-        className="editorial-link mt-5 inline-flex min-h-10 items-center text-sm"
+        className="editorial-link mt-5 inline-flex min-h-10 items-center"
       >
         ← {t.notFound.backHome}
       </Link>

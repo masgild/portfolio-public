@@ -12,24 +12,25 @@
   --color-paper-soft: #f7f7f5;
   --color-paper-dark: #191c20;
   --color-paper-dark-soft: #22262c;
-  --color-ink: #343A40;
+  --color-ink: #000000;
   --color-ink-muted: #5a6169;
   --color-surface: #ffffff;
   --color-surface-subtle: #f7f7f5;
   --color-border-soft: #e7e5e4;
-  --color-link: #285b87;
-  --color-focus: #467eb0;
+  --color-link: #80334D;
+  --color-link-hover: #5C2035;
+  --color-focus: var(--color-link);
 
-  --color-accent-50: #f0f6fc;
-  --color-accent-100: #e5effa;
-  --color-accent-200: #c5dcf2;
-  --color-accent-300: #9fc4e9;
-  --color-accent-400: #6b9ccc;
-  --color-accent-500: #467eb0;
-  --color-accent-600: #316999;
-  --color-accent-700: #285b87;
-  --color-accent-800: #224967;
-  --color-accent-900: #19344b;
+  --color-accent-50: #fcf6f8;
+  --color-accent-100: #f9e8ed;
+  --color-accent-200: #F3C8D4;
+  --color-accent-300: #E5A6B8;
+  --color-accent-400: #ce8098;
+  --color-accent-500: #b15e79;
+  --color-accent-600: #98445f;
+  --color-accent-700: #80334D;
+  --color-accent-800: #5C2035;
+  --color-accent-900: #421526;
 }
 
 @layer base {
@@ -40,6 +41,8 @@
 
   html.dark {
     color-scheme: dark;
+    --color-link: #E5A6B8;
+    --color-link-hover: #F3C8D4;
   }
 
   body {
@@ -66,19 +69,19 @@
   }
 
   ::selection {
-    background: #c5dcf2;
+    background: var(--color-accent-200);
     color: #1c1917;
   }
 
   a,
   button {
     transition-duration: 180ms;
-    transition-property: color, background-color, border-color, text-decoration-color, opacity, box-shadow, transform;
+    transition-property: color, background-color, border-color, opacity, box-shadow, transform;
     transition-timing-function: ease;
   }
 
   :focus-visible {
-    outline: 2px solid rgb(70 126 176 / 0.75);
+    outline: 2px solid var(--color-focus);
     outline-offset: 4px;
   }
 
@@ -105,14 +108,18 @@
     align-self: start;
     display: flex;
     flex-direction: column;
-    min-height: min(720px, calc(100svh - 96px));
+    min-height: calc(100svh - 48px - 24px);
     min-width: 0;
+  }
+
+  .sidebar-portrait {
+    width: 188px;
+    max-width: 100%;
+    text-align: center;
   }
 
   .sidebar-photo-link {
     display: block;
-    width: 188px;
-    max-width: 100%;
     aspect-ratio: 188 / 216;
     overflow: hidden;
     margin-bottom: 18px;
@@ -131,7 +138,7 @@
 
   .sidebar-name {
     display: block;
-    color: #30353b;
+    color: var(--color-ink);
     font-size: 21px;
     font-weight: 600;
     letter-spacing: -0.02em;
@@ -186,18 +193,11 @@
     flex-shrink: 0;
   }
 
-  .sidebar-name:hover,
-  .sidebar-email:hover span,
-  .sidebar-socials a:hover span {
-    text-decoration: underline;
-    text-underline-offset: 3px;
-  }
-
   .sidebar-nav {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 4px;
+    gap: 0;
     margin-top: 20px;
     padding-top: 16px;
     border-top: 1px solid #e6e8ea;
@@ -206,32 +206,18 @@
   .sidebar-nav-link {
     display: flex;
     align-items: center;
-    gap: 10px;
-    min-height: 34px;
-    padding: 4px 10px 4px 0;
-    color: #3f454b;
+    gap: 6px;
+    min-height: 29px;
+    padding: 0;
+    color: var(--color-ink);
     font-size: 15px;
-  }
-
-  .sidebar-nav-link:hover,
-  .sidebar-nav-link.is-active {
-    color: var(--color-link);
-  }
-
-  .sidebar-nav-link.is-active {
-    font-weight: 600;
-  }
-
-  .sidebar-nav-link.is-active span {
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 5px;
+    font-weight: 700;
   }
 
   .sidebar-footer {
     margin-top: auto;
     padding-top: 20px;
-    color: #4f565d;
+    color: var(--color-ink);
     font-size: 12px;
   }
 
@@ -261,7 +247,7 @@
   }
 
   .preference-active {
-    color: #343a40;
+    color: var(--color-ink);
     font-weight: 600;
   }
 
@@ -277,20 +263,11 @@
   .academic-home {
     max-width: 640px;
     color: var(--color-ink);
-    font-size: 16px;
     line-height: 1.7;
   }
 
   .academic-home a {
     color: var(--color-link);
-    text-decoration-line: underline;
-    text-decoration-color: rgb(40 91 135 / 0.35);
-    text-decoration-thickness: 1px;
-    text-underline-offset: 3px;
-  }
-
-  .academic-home a:hover {
-    text-decoration-color: rgb(40 91 135 / 0.75);
   }
 
   .academic-affiliation {
@@ -307,7 +284,6 @@
     display: inline-flex;
     align-items: center;
     line-height: 1;
-    text-decoration: none;
   }
 
   .affiliation-divider {
@@ -352,8 +328,7 @@
 
   .organization-logos--affiliation img {
     width: auto;
-    height: auto;
-    max-height: 44px;
+    height: 44px;
     max-width: 112px;
     object-fit: contain;
   }
@@ -413,23 +388,6 @@
     color: #c3cad1;
   }
 
-  .dark .sidebar-email,
-  .dark .sidebar-emails,
-  .dark .sidebar-socials,
-  .dark .academic-home a,
-  .dark .sidebar-nav-link.is-active,
-  .dark .sidebar-nav-link:hover {
-    color: #9fc4e9;
-  }
-
-  .dark .academic-home a {
-    text-decoration-color: rgb(159 196 233 / 0.4);
-  }
-
-  .dark .academic-home a:hover {
-    text-decoration-color: rgb(197 220 242 / 0.75);
-  }
-
   .dark .academic-affiliation>a {
     color: #e9edf1;
   }
@@ -449,10 +407,6 @@
 
   .dark .sidebar-footer {
     color: #aab3bc;
-  }
-
-  .dark .sidebar-preferences button:hover {
-    color: #9fc4e9;
   }
 
   @media (max-width: 760px) {
@@ -479,7 +433,7 @@
       width: 92px;
       height: 106px;
       aspect-ratio: auto;
-      margin-bottom: 0;
+      margin-bottom: 6px;
     }
 
     .sidebar-name {
@@ -506,7 +460,7 @@
     .sidebar-nav {
       flex-direction: row;
       flex-wrap: wrap;
-      gap: 4px 20px;
+      gap: 0 10px;
       margin-top: 20px;
       padding-block: 12px;
       border-top: 1px solid #e6e8ea;
@@ -516,7 +470,7 @@
     .sidebar-nav-link {
       min-height: 36px;
       padding: 0;
-      gap: 7px;
+      gap: 5px;
     }
 
     .sidebar-footer {
@@ -525,7 +479,7 @@
       align-items: center;
       gap: 6px 12px;
       justify-content: space-between;
-      padding-top: 12px;
+      padding-top: 28px;
     }
 
     .sidebar-preferences {
@@ -559,7 +513,7 @@
     }
 
     .organization-logos--affiliation img {
-      max-height: 36px;
+      height: 36px;
       max-width: 96px;
     }
 
@@ -608,9 +562,6 @@
       display: none;
     }
 
-    .sidebar-nav {
-      gap: 4px 16px;
-    }
   }
 
   .page-shell,
@@ -643,7 +594,6 @@
 
   .page-intro {
     color: var(--color-ink);
-    font-size: 1rem;
     line-height: 1.65;
     margin-top: 0.875rem;
   }
@@ -664,10 +614,10 @@
     top: 1rem;
     z-index: 100;
     transform: translateY(-150%);
-    border: 1px solid #316999;
+    border: 1px solid var(--color-link);
     border-radius: 0.125rem;
     background: #fcfbf8;
-    color: #285b87;
+    color: var(--color-link);
     padding: 0.6rem 0.8rem;
     font-family: var(--font-mono);
     font-size: 0.75rem;
@@ -681,32 +631,22 @@
 
   .dark .skip-link {
     background: #15130f;
-    color: #c5dcf2;
-    border-color: #9fc4e9;
   }
 
   .editorial-link {
-    color: #316999;
-    text-decoration-color: rgb(70 126 176 / 0.3);
-    text-decoration-line: underline;
-    text-underline-offset: 0.22em;
-    transition: color 160ms ease, text-decoration-color 160ms ease;
+    color: var(--color-link);
+    transition: color 160ms ease;
   }
 
-  .editorial-link:hover {
-    color: #285b87;
-    text-decoration-color: rgb(40 91 135 / 0.65);
-  }
+}
 
-  .dark .editorial-link {
-    color: #9fc4e9;
-    text-decoration-color: rgb(159 196 233 / 0.35);
-  }
+a {
+  text-decoration: none;
+}
 
-  .dark .editorial-link:hover {
-    color: #c5dcf2;
-    text-decoration-color: rgb(197 220 242 / 0.7);
-  }
+a:hover,
+button.editorial-link:hover {
+  color: var(--color-link-hover);
 }
 
 @page {
@@ -770,7 +710,6 @@
   }
 
   .page-intro {
-    font-size: 10pt;
     line-height: 1.45;
   }
 
@@ -813,7 +752,6 @@
 
   a {
     color: #111 !important;
-    text-decoration: underline !important;
   }
 }
 

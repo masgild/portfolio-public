@@ -1,0 +1,145 @@
+.research-page {
+  max-width: 610px;
+}
+
+.research-page .page-header {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.research-page .page-title {
+  text-align: center;
+}
+
+.research-page .page-header::after {
+  content: '';
+  display: block;
+  width: 30%;
+  margin: 10px auto 30px;
+  border-bottom: 1px solid #e6e8ea;
+}
+
+.dark .research-page .page-header::after {
+  border-color: #343a41;
+}
+
+.research-list {
+  margin-top: 20px;
+}
+
+.research-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 20px;
+  padding: 0;
+  list-style: none;
+  color: #626a72;
+}
+
+.research-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.research-dot {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 9px;
+  height: 9px;
+  border-radius: 0;
+  print-color-adjust: exact;
+}
+
+.research-dot--conference { background: #196ca3; }
+.research-dot--wip { background: #606b70; }
+.research-dot--thesis { background: #d3a600; }
+.research-dot--coursework { background: #43864a; }
+
+.research-year + .research-year {
+  margin-top: 20px;
+}
+
+.research-year > h2 {
+  margin-bottom: 20px;
+  font-family: var(--font-serif);
+  font-size: 26px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: #1f2429;
+}
+
+.research-entry {
+  min-width: 0;
+  margin-left: 40px;
+  line-height: 1.5;
+  scroll-margin-top: 32px;
+  overflow-wrap: anywhere;
+}
+
+.research-body {
+  display: inline;
+  color: var(--color-ink);
+}
+
+.research-body strong {
+  font-weight: 600;
+}
+
+.research-body > .research-dot {
+  margin-left: 0.2em;
+  margin-right: 0.4em;
+}
+
+.research-links {
+  display: inline;
+  margin-left: 0.3em;
+}
+
+.research-links .research-action {
+  min-height: 0;
+  padding-block: 0;
+  margin-right: 0.6em;
+}
+
+.research-action {
+  min-height: 32px;
+  padding-block: 4px;
+}
+
+.research-bibtex pre {
+  max-width: 100%;
+  overflow-x: auto;
+  margin-top: 8px;
+  padding: 12px;
+  border: 1px solid #e6e8ea;
+  line-height: 1.6;
+}
+
+.research-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  line-height: 1.5;
+  vertical-align: middle;
+}
+
+.research-action svg {
+  flex-shrink: 0;
+}
+
+.dark .research-year > h2 { color: #edf0f3; }
+.dark .research-legend { color: #adb7c1; }
+.dark .research-body { color: #d3d9df; }
+.dark .research-bibtex pre { border-color: #343e47; }
+.dark .research-dot--conference { background: #6eaed5; }
+.dark .research-dot--wip { background: #a4afb5; }
+.dark .research-dot--thesis { background: #f0ca4f; }
+.dark .research-dot--coursework { background: #86ba8b; }
+
+@media print {
+  .research-entry { break-inside: avoid; }
+  .research-year > h2 { break-after: avoid; }
+}
