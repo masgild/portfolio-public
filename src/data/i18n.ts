@@ -230,11 +230,6 @@ export const dictionary: Record<Language, Dictionary> = {
             label: 'PDF',
             url: 'https://www.esann.org/sites/default/files/proceedings/2025/ES2025-72.pdf',
             external: true
-          },
-          {
-            label: 'Code',
-            url: 'https://github.com/masgild/Multimodal-Explainable-Automated-Diagnosis-of-Autistic-Spectrum-Disorder',
-            external: true
           }
         ]
       },
@@ -411,11 +406,6 @@ export const dictionary: Record<Language, Dictionary> = {
           {
             label: 'PDF',
             url: 'https://www.esann.org/sites/default/files/proceedings/2025/ES2025-72.pdf',
-            external: true
-          },
-          {
-            label: 'Code',
-            url: 'https://github.com/masgild/Multimodal-Explainable-Automated-Diagnosis-of-Autistic-Spectrum-Disorder',
             external: true
           }
         ]

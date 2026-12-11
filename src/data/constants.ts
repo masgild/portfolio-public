@@ -69,13 +69,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
     tags: ['Multimodal ML', 'Explainability', 'fMRI', 'ASD'],
     description:
       'Research code for an ESANN 2025 paper on explainable ASD classification using multimodal neuroimaging and phenotypic data from 1,112 ABIDE I participants.',
-    link: 'https://github.com/masgild/Multimodal-Explainable-Automated-Diagnosis-of-Autistic-Spectrum-Disorder',
     links: [
-      {
-        label: 'GitHub',
-        url: 'https://github.com/masgild/Multimodal-Explainable-Automated-Diagnosis-of-Autistic-Spectrum-Disorder',
-        external: true
-      },
       {
         label: 'Paper',
         url: 'https://www.esann.org/sites/default/files/proceedings/2025/ES2025-72.pdf',
@@ -220,11 +214,6 @@ export const PROJECTS_DATA_FR: ProjectItem[] = [
     description:
       'Code de recherche de l’article ESANN 2025 sur la classification explicable des TSA à partir de données multimodales de neuroimagerie et de phénotype.',
     links: [
-      {
-        label: 'GitHub',
-        url: 'https://github.com/masgild/Multimodal-Explainable-Automated-Diagnosis-of-Autistic-Spectrum-Disorder',
-        external: true
-      },
       {
         label: 'Article',
         url: 'https://www.esann.org/sites/default/files/proceedings/2025/ES2025-72.pdf',
